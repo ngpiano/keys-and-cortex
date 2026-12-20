@@ -1,860 +1,1598 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="scroll-smooth">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Keys & Cortex</title>
-    <meta
-      name="description"
-      content="Keys & Cortex is a student-led publication exploring the neurobiology of music, memory, and cognition."
-    />
-    <meta name="theme-color" content="#16222F" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keys &amp; Cortex — Neuro-Musicology &amp; Cognitive Science</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      href="https://googleapis.com"
       rel="stylesheet"
     />
     <style>
       :root {
         --navy: #16222f;
-        --navy-2: #1d2c3c;
+        --navy-elevated: #1e2d3d;
         --parchment: #f6f3ec;
+        --parchment-deep: #ede8dd;
         --card: #ffffff;
-        --line: #e2ddd2;
-        --ink: #1c1915;
-        --muted: #5e584e;
-        --mist: #d7d1c6;
+        --ink: #1e2022;
+        --slate: #5a626a;
+        --border: #e2ddd2;
         --teal: #1b5e6b;
-        --teal-deep: #134851;
-        --amber: #c87d32;
+        --teal-soft: rgba(27, 94, 107, 0.1);
+        --copper: #c87d32;
+        --copper-soft: rgba(200, 125, 50, 0.14);
         --sage: #4f6d63;
-        --sage-soft: #e7eeeb;
-        --navy-line: #314556;
-        --shadow: 0 1px 2px rgb(22 34 47 / 0.05), 0 14px 34px rgb(22 34 47 / 0.06);
-        --lift: 0 18px 44px rgb(22 34 47 / 0.13);
-        --glow: 0 0 0 6px rgb(200 125 50 / 0.28), 0 0 22px rgb(200 125 50 / 0.42);
-        --serif: "Fraunces", "Iowan Old Style", Palatino, serif;
-        --sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
-        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-        --radius: 1.15rem;
       }
-      *, *::before, *::after { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
         margin: 0;
-        background: var(--parchment);
+        background-color: var(--parchment);
         color: var(--ink);
-        font-family: var(--sans);
-        font-size: 1rem;
-        line-height: 1.6;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.65;
         -webkit-font-smoothing: antialiased;
       }
-      img, svg { max-width: 100%; }
-      button, a { font: inherit; }
-      button { cursor: pointer; }
-      :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-      .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
-      .nav {
+
+      h1, h2, h3, .serif {
+        font-family: "Fraunces", Georgia, serif;
+        letter-spacing: -0.02em;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Navigation */
+      header {
         position: sticky;
         top: 0;
         z-index: 40;
-        background: rgb(22 34 47 / 0.8);
-        color: var(--parchment);
-        border-bottom: 1px solid var(--navy-line);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(22, 34, 47, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #f6f3ec;
       }
-      .nav-bar {
-        position: relative;
+
+      .nav-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        min-height: 4.5rem;
+        height: 64px;
+        gap: 16px;
       }
+
       .brand {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        min-height: 2.75rem;
-        color: inherit;
+        gap: 12px;
         text-decoration: none;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.05rem;
       }
-      .brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 560; letter-spacing: -0.02em; }
-      .brand small {
-        display: block;
-        max-width: 11rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        margin-top: 0.2rem;
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--mist);
+
+      .brand-sub {
+        font-size: 0.75rem;
+        color: #9fb0c0;
+        font-weight: 400;
       }
-      .mark { width: 2.25rem; height: 2.25rem; color: var(--amber); flex: none; }
-      .menu-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 2.75rem;
-        min-height: 2.75rem;
-        border-radius: 999px;
-        border: 1px solid var(--navy-line);
-        background: transparent;
-        color: var(--parchment);
-      }
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 100%;
-        padding: 0.35rem 0.75rem 0.75rem;
-        background: var(--navy);
-        border-bottom: 1px solid var(--navy-line);
-      }
-      .nav-links a {
+
+      nav {
         display: flex;
         align-items: center;
-        min-height: 2.75rem;
-        padding: 0 0.75rem;
-        color: var(--parchment);
+        gap: 24px;
+      }
+
+      nav a {
+        color: #d6dee6;
         text-decoration: none;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         font-weight: 500;
-        border-radius: 999px;
+        transition: color 0.15s ease;
       }
-      .nav-links a:hover { color: var(--amber); }
+
+      nav a:hover {
+        color: var(--copper);
+      }
+
+      /* Hero */
       .hero {
         position: relative;
         overflow: hidden;
-        color: var(--parchment);
-        background-color: var(--navy);
-        background-image: radial-gradient(rgb(246 243 236 / 0.15) 1px, transparent 1px);
-        background-size: 22px 22px;
+        background: var(--navy);
+        color: #f6f3ec;
+        padding: 76px 0 84px;
+        border-bottom: 1px solid #263749;
       }
-      .hero-waves {
+
+      .hero-wave {
         position: absolute;
-        right: -4rem;
-        top: 1.5rem;
-        width: min(34rem, 80vw);
-        opacity: 0.22;
+        right: -120px;
+        top: -80px;
+        width: 680px;
+        height: 680px;
+        opacity: 0.13;
         pointer-events: none;
       }
+
       .hero-grid {
         position: relative;
+        z-index: 1;
         display: grid;
-        gap: 3rem;
-        padding: 4rem 0 4.5rem;
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 44px;
+        align-items: center;
       }
-      .badge {
-        display: inline-block;
-        max-width: 100%;
-        margin: 0;
-        padding: 0.45rem 0.8rem;
-        border: 1px solid rgb(27 94 107 / 0.7);
-        border-radius: 999px;
-        background: rgb(27 94 107 / 0.15);
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.76rem;
         text-transform: uppercase;
-        color: var(--mist);
+        letter-spacing: 0.1em;
+        color: #e2a463;
+        background: rgba(200, 125, 50, 0.14);
+        border: 1px solid rgba(200, 125, 50, 0.32);
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
       }
-      h1 {
-        margin: 1.4rem 0 0;
-        font-family: var(--serif);
-        font-weight: 650;
-        font-size: clamp(3rem, 8vw, 5.4rem);
-        line-height: 0.95;
-        letter-spacing: -0.03em;
-        text-wrap: balance;
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 3.8rem);
+        line-height: 1.08;
+        margin: 0 0 14px;
+        color: #ffffff;
       }
-      h1 em { font-style: italic; font-weight: 560; color: var(--amber); }
-      .sub {
-        margin: 1.4rem 0 0;
-        max-width: 38rem;
-        font-family: var(--serif);
-        font-size: clamp(1.25rem, 2vw, 1.6rem);
-        line-height: 1.3;
-        text-wrap: balance;
+
+      .hero h1 em {
+        color: #e2a463;
+        font-style: italic;
       }
-      .lede { margin: 1rem 0 0; max-width: 38rem; color: var(--mist); text-wrap: pretty; }
-      .cta-row { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.8rem; }
+
+      .hero-tagline {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #dce5ee;
+        margin: 0 0 12px;
+      }
+
+      .hero-desc {
+        color: #a9b8c7;
+        font-size: 1rem;
+        max-width: 540px;
+        margin: 0 0 28px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
       .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 2.75rem;
-        padding: 0 1.2rem;
-        border-radius: 999px;
-        text-decoration: none;
-        font-size: 0.92rem;
+        padding: 12px 20px;
+        border-radius: 8px;
         font-weight: 600;
-      }
-      .btn-primary { background: var(--teal); color: var(--parchment); }
-      .btn-primary:hover { background: var(--teal-deep); }
-      .btn-ghost { border: 1px solid var(--mist); color: var(--parchment); }
-      .btn-ghost:hover { border-color: var(--parchment); }
-      .fig-label, .eyebrow {
-        margin: 0;
-        font-family: var(--mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-      .fig-label { color: var(--mist); }
-      .eyebrow { color: var(--teal); }
-      .callouts { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
-      .callouts li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.75rem; color: var(--mist); font-size: 0.92rem; }
-      .callouts span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
-      section { scroll-margin-top: 5.5rem; }
-      .explorer, .lab { padding: 4.5rem 0; }
-      .lab { border-top: 1px solid var(--line); }
-      h2 {
-        margin: 0.7rem 0 0;
-        max-width: 22ch;
-        font-family: var(--serif);
-        font-weight: 560;
-        font-size: clamp(2.1rem, 4vw, 3.2rem);
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        text-wrap: balance;
-      }
-      .deck { margin: 1rem 0 0; max-width: 40rem; color: var(--muted); font-size: 1.05rem; text-wrap: pretty; }
-      .pathway { position: relative; margin-top: 2.4rem; }
-      .spine-h, .spine-v { position: absolute; background: var(--line); }
-      .spine-h { display: none; }
-      .spine-v { top: 0.4rem; bottom: 0.4rem; left: 1.7rem; width: 1px; }
-      .nodes { list-style: none; position: relative; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
-      .node {
-        display: flex;
-        align-items: center;
-        gap: 0.85rem;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        text-align: left;
-      }
-      .node-mark {
-        display: grid;
-        place-items: center;
-        width: 3.5rem;
-        height: 3.5rem;
-        flex: none;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--teal);
-        font-family: var(--mono);
-        font-size: 0.85rem;
-        position: relative;
-      }
-      .node[aria-pressed="true"] .node-mark {
-        background: var(--amber);
-        border-color: var(--amber);
-        color: var(--navy);
-        box-shadow: var(--glow);
-      }
-      .node-name { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; }
-      .plate {
-        margin-top: 1.6rem;
-        padding: 1.5rem;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-      }
-      .kicker { margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
-      .plate h3 { margin: 0.7rem 0 0; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 560; line-height: 1.15; text-wrap: balance; }
-      .thesis { margin: 0.9rem 0 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--teal); text-wrap: pretty; }
-      .plate p:last-child { margin: 0.9rem 0 0; max-width: 46rem; color: var(--muted); text-wrap: pretty; }
-      .caption { margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-      .lab-head { display: grid; gap: 0.8rem; }
-      .lab-head p { margin: 0; max-width: 28rem; color: var(--muted); text-wrap: pretty; }
-      .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
-      .pill {
-        min-height: 2.75rem;
-        padding: 0 1rem;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--ink);
         font-size: 0.92rem;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.18s ease;
+      }
+
+      .btn-primary {
+        background: var(--copper);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: #b56d25;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: #f6f3ec;
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .fig-card {
+        background: var(--navy-elevated);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        padding: 24px;
+      }
+
+      .fig-label {
+        font-size: 0.75rem;
+        color: #9fb0c0;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .fig-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .fig-list li {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 12px;
+        align-items: start;
+        font-size: 0.9rem;
+        color: #d6dee6;
+      }
+
+      .fig-tag {
+        display: inline-block;
+        text-align: center;
+        padding: 3px 0;
+        border-radius: 6px;
+        background: rgba(27, 94, 107, 0.35);
+        border: 1px solid rgba(114, 198, 214, 0.3);
+        color: #8ad6e4;
+        font-size: 0.78rem;
         font-weight: 500;
       }
-      .pill[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--parchment); font-weight: 600; }
-      .grid { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
-      .card {
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+
+      .section-kicker {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .section-title {
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        margin: 0 0 12px;
+        color: var(--navy);
+      }
+
+      .section-sub {
+        color: var(--slate);
+        max-width: 640px;
+        margin: 0 0 32px;
+        font-size: 1rem;
+      }
+
+      /* Brain Explorer */
+      .explorer-wrap {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(22, 34, 47, 0.05);
+      }
+
+      .caption-bar {
         display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-        padding: 0;
-        overflow: hidden;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--slate);
+        margin-bottom: 20px;
+      }
+
+      .stations-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .station-btn {
         text-align: left;
-        color: inherit;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.18s ease;
       }
-      .card:hover { transform: translateY(-4px); box-shadow: var(--lift); }
-      .bar { height: 4px; width: 100%; }
-      .bar.memory { background: var(--teal); }
-      .bar.auto { background: var(--amber); }
-      .bar.plastic { background: var(--sage); }
-      .card-body { display: flex; flex-direction: column; gap: 0.9rem; flex: 1; padding: 1.35rem 1.35rem 1.2rem; }
-      .card-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
-      .badge-sage {
-        border-radius: 999px;
-        background: var(--sage-soft);
-        color: var(--sage);
-        padding: 0.25rem 0.6rem;
-        font-family: var(--mono);
-        font-size: 0.72rem;
+
+      .station-btn:hover {
+        border-color: var(--teal);
       }
-      .read { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 0.25rem; }
-      .card h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 560; line-height: 1.2; text-wrap: balance; }
-      .card .summary { margin: 0; color: var(--muted); font-size: 0.95rem; text-wrap: pretty; }
-      .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.4rem; }
-      .card-foot span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-      .card-foot strong { color: var(--teal); font-size: 0.92rem; }
-      .skeleton {
-        height: 18rem;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-        background: linear-gradient(90deg, var(--card), #f3efe6, var(--card));
-        background-size: 200% 100%;
-        animation: shine 1.2s ease infinite;
-      }
-      @keyframes shine { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
-      .status { margin-top: 1.5rem; }
-      .about { background: var(--navy); color: var(--parchment); padding: 4.5rem 0; }
-      .about .eyebrow { color: var(--amber); }
-      .about-grid { display: grid; gap: 2rem; }
-      .about-copy { color: var(--mist); text-wrap: pretty; }
-      .about-copy p { margin: 0 0 1rem; }
-      .principles { list-style: none; margin: 1.4rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--navy-line); display: grid; gap: 0.8rem; }
-      .principles li { display: flex; gap: 1rem; align-items: center; color: var(--parchment); }
-      .principles span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--amber); }
-      .footer {
+
+      .station-btn.active {
         background: var(--navy);
-        color: var(--mist);
-        border-top: 1px solid rgb(200 125 50 / 0.5);
-        padding: 2rem 0 5.5rem;
+        color: #ffffff;
+        border-color: var(--copper);
+        box-shadow: 0 8px 20px rgba(22, 34, 47, 0.14);
       }
-      .footer-row { display: flex; flex-direction: column; gap: 0.4rem; }
-      .footer strong { font-family: var(--serif); font-weight: 560; font-size: 1.15rem; color: var(--parchment); }
-      .footer small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; }
-      #reader {
-        width: min(44rem, calc(100vw - 2rem));
-        max-height: min(88dvh, 56rem);
-        padding: 0;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--card);
-        color: var(--ink);
-        box-shadow: var(--lift);
+
+      .node-dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #b8b1a4;
+        margin-bottom: 10px;
       }
-      #reader::backdrop { background: rgb(22 34 47 / 0.66); }
-      .reader-inner { padding: 1.25rem 1.4rem 2.6rem; }
-      .close {
-        min-height: 2.75rem;
-        padding: 0 1rem;
-        border-radius: 999px;
-        border: 1px solid var(--line);
+
+      .station-btn.active .node-dot {
+        background: var(--copper);
+        box-shadow: 0 0 0 4px rgba(200, 125, 50, 0.28);
+      }
+
+      .station-num {
+        display: block;
+        font-size: 0.74rem;
+        color: var(--slate);
+        margin-bottom: 4px;
+      }
+
+      .station-btn.active .station-num {
+        color: #e2a463;
+      }
+
+      .station-name {
+        font-weight: 700;
+        font-size: 0.94rem;
+        line-height: 1.3;
+      }
+
+      .station-detail {
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--copper);
+        border-radius: 12px;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      .station-detail h3 {
+        margin: 0 0 10px;
+        font-size: 1.35rem;
+        color: var(--navy);
+      }
+
+      .station-detail p {
+        margin: 0;
+        color: #2f353b;
+        font-size: 0.96rem;
+      }
+
+      .anatomy-box {
         background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+
+      .anatomy-title {
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+        margin-bottom: 8px;
         font-weight: 600;
       }
-      .reader-tools { display: flex; justify-content: flex-end; }
-      #reader h2 { max-width: none; margin-top: 0.8rem; font-size: clamp(1.8rem, 4vw, 2.5rem); }
-      .meta { margin: 0.8rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
-      .standfirst { margin: 1.3rem 0 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--teal); text-wrap: pretty; }
-      .body p { font-size: 1.05rem; line-height: 1.7; text-wrap: pretty; }
-      .drop::first-letter {
-        float: left;
-        margin: 0.15rem 0.5rem 0 0;
-        font-family: var(--serif);
-        font-size: 3.3rem;
-        font-weight: 650;
-        line-height: 0.78;
+
+      .anatomy-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .anatomy-tag {
+        font-size: 0.78rem;
+        background: var(--teal-soft);
+        color: var(--teal);
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+
+      /* Interactive Labs */
+      .labs-section {
+        border-top: 1px solid var(--border);
+      }
+
+      .labs-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+      }
+
+      .lab-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 8px 24px rgba(22, 34, 47, 0.04);
+      }
+
+      .lab-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.3rem;
+        color: var(--navy);
+      }
+
+      .lab-desc {
+        font-size: 0.92rem;
+        color: var(--slate);
+        margin: 0 0 18px;
+      }
+
+      .pulse-display {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+
+      .pulse-orb {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--copper);
+        flex-shrink: 0;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+      }
+
+      .bpm-readout {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--navy);
+      }
+
+      .autonomic-state {
+        font-size: 0.85rem;
+        color: var(--teal);
+        font-weight: 600;
+      }
+
+      .bpm-slider {
+        width: 100%;
+        accent-color: var(--copper);
+        margin-bottom: 6px;
+      }
+
+      .slider-ticks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        color: var(--slate);
+        margin-bottom: 18px;
+      }
+
+      .lab-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .lab-btn-dark {
+        background: var(--navy);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+
+      .lab-btn-dark:hover {
+        background: #243649;
+      }
+
+      .lab-btn-teal {
+        background: var(--teal);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+
+      .lab-btn-teal:hover {
+        background: #144a55;
+      }
+
+      .lab-btn-ghost {
+        background: var(--parchment);
+        color: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+
+      .lab-btn-ghost:hover {
+        border-color: var(--navy);
+      }
+
+      .interval-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .interval-btn {
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--parchment);
+        color: var(--navy);
+        transition: all 0.15s ease;
+      }
+
+      .interval-btn.active {
+        background: var(--teal);
+        color: #ffffff;
+        border-color: var(--teal);
+      }
+
+      .wave-canvas {
+        width: 100%;
+        height: 96px;
+        background: var(--navy);
+        border-radius: 10px;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .interval-desc {
+        font-size: 0.86rem;
+        line-height: 1.55;
+        color: #2f353b;
+        margin: 0 0 18px;
+      }
+
+      /* Articles */
+      .lab-section {
+        background: var(--parchment-deep);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 28px;
+      }
+
+      .filter-pill {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        padding: 8px 15px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-pill:hover {
+        border-color: var(--teal);
+      }
+
+      .filter-pill.active {
+        background: var(--teal);
+        color: #ffffff;
+        border-color: var(--teal);
+      }
+
+      .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .article-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 6px 20px rgba(22, 34, 47, 0.04);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .article-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px rgba(22, 34, 47, 0.08);
+      }
+
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .cat-badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--teal);
+        background: var(--teal-soft);
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      .cat-badge-copper {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--copper);
+        background: var(--copper-soft);
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      .read-time {
+        font-size: 0.76rem;
+        color: var(--slate);
+      }
+
+      .article-card h3 {
+        font-size: 1.25rem;
+        line-height: 1.3;
+        margin: 0 0 10px;
+        color: var(--navy);
+      }
+
+      .article-card p {
+        font-size: 0.92rem;
+        color: var(--slate);
+        margin: 0 0 20px;
+      }
+
+      .read-btn {
+        align-self: flex-start;
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--copper);
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .read-btn:hover {
+        color: var(--navy);
+      }
+
+      /* About */
+      .about-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .about-card p {
+        color: #2f353b;
+        margin: 0 0 14px;
+      }
+
+      .principles-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+
+      .principles-list li {
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .principles-list span {
+        color: var(--copper);
+        font-size: 0.8rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--navy);
+        color: #9fb0c0;
+        padding: 32px 0;
+        font-size: 0.86rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 32, 0.72);
+        backdrop-filter: blur(4px);
+        z-index: 60;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        width: 100%;
+        max-width: 740px;
+        max-height: 88vh;
+        overflow-y: auto;
+        padding: 36px;
+        position: relative;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-close {
+        position: sticky;
+        top: 0;
+        float: right;
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-weight: 600;
+        font-size: 0.84rem;
+        cursor: pointer;
+        color: var(--navy);
+      }
+
+      .modal-close:hover {
+        background: var(--navy);
+        color: #ffffff;
+      }
+
+      .modal-title {
+        font-size: clamp(1.6rem, 3vw, 2.15rem);
+        line-height: 1.2;
+        margin: 12px 0 8px;
+        color: var(--navy);
+      }
+
+      .modal-summary {
+        font-size: 1.03rem;
+        color: var(--slate);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+
+      .modal-body p {
+        margin: 0 0 16px;
+        font-size: 1rem;
+        color: #24282c;
+        line-height: 1.75;
+      }
+
+      /* Key Takeaways & Sources Blocks */
+      .essay-appendix {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        display: grid;
+        gap: 18px;
+      }
+
+      .takeaways-box {
+        background: var(--parchment);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--teal);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+
+      .takeaways-box h4,
+      .sources-box h4 {
+        margin: 0 0 10px;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
         color: var(--teal);
       }
-      .cat-label { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
-      .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
-      @media (min-width: 720px) {
-        .brand small { max-width: none; }
-        .cta-row { flex-direction: row; }
-        .grid { grid-template-columns: 1fr 1fr; }
-        .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
-        .footer-row { flex-direction: row; justify-content: space-between; align-items: center; }
-        .reader-inner { padding: 1.6rem 2.4rem 3rem; }
+
+      .takeaways-box ul,
+      .sources-box ol {
+        margin: 0;
+        padding-left: 20px;
+        display: grid;
+        gap: 8px;
+        font-size: 0.92rem;
+        color: #2c3136;
       }
-      @media (min-width: 960px) {
-        .menu-btn { display: none; }
-        .nav-links, .nav-links.open {
-          display: flex;
-          flex-direction: row;
-          position: static;
-          padding: 0;
-          background: transparent;
-          border: 0;
-          gap: 0.15rem;
+
+      .sources-box {
+        background: #faf9f6;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--copper);
+        border-radius: 10px;
+        padding: 18px 20px;
+      }
+
+      .sources-box h4 {
+        color: var(--copper);
+      }
+
+      .sources-box a {
+        color: var(--teal);
+        word-break: break-word;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .station-detail,
+        .about-card,
+        .labs-grid {
+          grid-template-columns: 1fr;
         }
-        .hero-grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 5.5rem 0; }
-        .spine-v { display: none; }
-        .spine-h { display: block; top: 1.7rem; left: 8%; right: 8%; height: 1px; }
-        .nodes { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-        .node { flex-direction: column; text-align: center; }
-        .grid { grid-template-columns: 1fr 1fr 1fr; }
-        .lab-head { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
-      }
-      @media (max-width: 640px) {
-        #reader {
-          width: 100vw;
-          max-width: 100vw;
-          height: 100dvh;
-          max-height: 100dvh;
-          margin: 0;
-          border: 0;
-          border-radius: 0;
+        .stations-grid {
+          grid-template-columns: repeat(2, 1fr);
         }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        *, *::before, *::after { animation: none !important; transition: none !important; }
-        .card:hover { transform: none; }
+        .articles-grid {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <header class="nav">
-      <div class="wrap nav-bar">
-        <a class="brand" href="#top">
-          <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
-            <circle cx="18" cy="18" r="2.4" fill="currentColor" />
-            <path d="M8 18a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <path d="M4.5 18a13.5 13.5 0 0 1 27 0" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55" />
-          </svg>
-          <span>
-            <strong>Keys & Cortex</strong>
-            <small>Vol. I · The listening brain</small>
-          </span>
+    <header>
+      <div class="container nav-inner">
+        <a href="#" class="brand">
+          <span>Keys &amp; Cortex</span>
+          <span class="brand-sub mono">Vol. I · The listening brain</span>
         </a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">
-          <span class="sr">Menu</span>
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-        </button>
-        <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <nav>
           <a href="#explorer">Brain Explorer</a>
+          <a href="#labs">Labs</a>
           <a href="#articles">Articles</a>
           <a href="#about">About</a>
         </nav>
       </div>
     </header>
 
-    <main id="top">
+    <main>
+      <!-- Hero -->
       <section class="hero">
-        <svg class="hero-waves" viewBox="0 0 480 480" aria-hidden="true">
-          <g fill="none" stroke="#F6F3EC">
-            <circle cx="240" cy="240" r="40" />
-            <circle cx="240" cy="240" r="90" />
-            <circle cx="240" cy="240" r="140" />
-            <circle cx="240" cy="240" r="190" />
-          </g>
+        <svg class="hero-wave" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <circle cx="300" cy="300" r="90" stroke="#C87D32" stroke-width="1.5" />
+          <circle cx="300" cy="300" r="150" stroke="#8AD6E4" stroke-width="1.2" />
+          <circle cx="300" cy="300" r="210" stroke="#C87D32" stroke-width="1" />
+          <circle cx="300" cy="300" r="270" stroke="#8AD6E4" stroke-width="1" />
         </svg>
-        <div class="wrap hero-grid">
+
+        <div class="container hero-grid">
           <div>
-            <p class="badge">Neuro-musicology & cognitive science</p>
-            <h1>Keys <em>&</em> Cortex</h1>
-            <p class="sub">Exploring the Neurobiology of Music, Memory, and Cognition</p>
-            <p class="lede">
-              A student-led reading room on the circuit itself: how organized sound becomes
-              electrical code, bodily timing, feeling, and memory.
+            <div class="eyebrow mono">Neuro-musicology &amp; cognitive science</div>
+            <h1>Keys <em>&amp;</em> Cortex</h1>
+            <p class="hero-tagline">
+              Exploring the Neurobiology of Music, Memory, and Cognition
+            </p>
+            <p class="hero-desc">
+              A student-led reading room on the circuit itself: how organized sound becomes electrical code, bodily timing, feeling, and memory.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" href="#explorer">Explore the pathway</a>
-              <a class="btn btn-ghost" href="#articles">Read the Science Lab</a>
+              <a href="#explorer" class="btn btn-primary">Explore the pathway</a>
+              <a href="#labs" class="btn btn-secondary">Try the Acoustic Labs</a>
             </div>
           </div>
-          <figure>
-            <figcaption class="fig-label">Fig. 00 · Acoustic field</figcaption>
-            <svg viewBox="0 0 480 400" role="img" aria-label="Concentric pressure waves radiating from a sound source">
-              <g fill="none" stroke="#F6F3EC" stroke-width="1.15">
-                <circle cx="240" cy="190" r="28" opacity="0.9" />
-                <circle cx="240" cy="190" r="68" opacity="0.5" />
-                <circle cx="240" cy="190" r="110" opacity="0.36" />
-                <circle cx="240" cy="190" r="152" opacity="0.24" />
-                <circle cx="240" cy="190" r="186" opacity="0.16" />
-              </g>
-              <path d="M240 4a186 186 0 0 1 160 90" fill="none" stroke="#C87D32" stroke-width="1.7" />
-              <path d="M70 280a150 150 0 0 1 24-140" fill="none" stroke="#1B5E6B" stroke-width="1.7" />
-              <circle cx="240" cy="190" r="5.5" fill="#C87D32" />
-            </svg>
-            <ul class="callouts">
-              <li><span>Hz</span> Frequency sorted by place along the basilar membrane</li>
-              <li><span>ms</span> Phase locking carries fine timing into the nerve</li>
-              <li><span>Ctx</span> Auditory cortex remaps pitch, timbre, and onset</li>
+
+          <aside class="fig-card">
+            <div class="fig-label mono">Fig. 00 · Acoustic field</div>
+            <ul class="fig-list">
+              <li>
+                <span class="fig-tag mono">Hz</span>
+                <span>Frequency sorted by place along the basilar membrane</span>
+              </li>
+              <li>
+                <span class="fig-tag mono">ms</span>
+                <span>Phase locking carries fine timing into the nerve</span>
+              </li>
+              <li>
+                <span class="fig-tag mono">Ctx</span>
+                <span>Auditory cortex remaps pitch, timbre, and onset</span>
+              </li>
             </ul>
-          </figure>
+          </aside>
         </div>
       </section>
 
-      <section class="explorer" id="explorer">
-        <div class="wrap">
-          <p class="eyebrow">Brain Explorer · Figure 01</p>
-          <h2>Auditory-to-Brain Pathway</h2>
-          <p class="deck">
-            How sound becomes emotion and memory. Four stations, from a mechanical wave in
-            the ear to the networks that keep a melody and steady attention.
+      <!-- Brain Explorer -->
+      <section id="explorer">
+        <div class="container">
+          <div class="section-kicker mono">Brain Explorer · Figure 01</div>
+          <h2 class="section-title">Auditory-to-Brain Pathway</h2>
+          <p class="section-sub">
+            How sound becomes emotion and memory. Four stations, from a mechanical wave in the ear to the networks that keep a melody and steady attention.
           </p>
-          <div class="pathway">
-            <div class="spine-h" aria-hidden="true"></div>
-            <div class="spine-v" aria-hidden="true"></div>
-            <ol class="nodes" id="nodes"></ol>
-          </div>
-          <article class="plate" id="plate"></article>
-          <p class="caption">Figure 1. Select a station. The copper node is the circuit in view.</p>
-        </div>
-      </section>
 
-      <section class="lab" id="articles">
-        <div class="wrap">
-          <p class="eyebrow">Essays</p>
-          <div class="lab-head">
-            <h2>The Science Lab</h2>
-            <p>Short reading on memory, autonomic physiology, and plasticity. Choose a line of inquiry.</p>
-          </div>
-          <div class="pills" id="pills" role="group" aria-label="Filter essays"></div>
-          <p class="status" id="lab-status" hidden></p>
-          <div class="grid" id="grid">
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
+          <div class="explorer-wrap">
+            <div class="caption-bar mono">
+              <span>Figure 1. Select a station. The copper node is the circuit in view.</span>
+              <span id="stationCounter">Station 01 / 04</span>
+            </div>
+
+            <div class="stations-grid" id="stationButtons"></div>
+
+            <div class="station-detail" id="stationDetail"></div>
           </div>
         </div>
       </section>
 
-      <section class="about" id="about">
-        <div class="wrap about-grid">
-          <div>
-            <p class="eyebrow">The initiative</p>
-            <h2>A reading room for the listening brain.</h2>
-          </div>
-          <div class="about-copy">
-            <p>
-              Keys & Cortex is a student-led publication on the neurobiology of music. The
-              subject is the circuit: how a pressure wave becomes pitch, how a tempo leans
-              on the heart and the vagus nerve, and how memory and attention use structured
-              sound.
-            </p>
-            <p>
-              Each essay is written to be read in one sitting, and each claim is kept to the
-              size of the evidence. This is not a clinic and not a playlist. It is a place
-              to follow the mechanism.
-            </p>
-            <ul class="principles">
-              <li><span>01</span> Mechanisms before metaphors</li>
-              <li><span>02</span> Claims kept to the size of the evidence</li>
-              <li><span>03</span> No advertisements</li>
-            </ul>
+      <!-- Interactive Labs -->
+      <section id="labs" class="labs-section">
+        <div class="container">
+          <div class="section-kicker mono">Interactive Labs · Figure 02</div>
+          <h2 class="section-title">Acoustic &amp; Autonomic Labs</h2>
+          <p class="section-sub">
+            Test two foundational mechanisms directly in your browser using synthesized audio—no recordings required.
+          </p>
+
+          <div class="labs-grid">
+            <!-- Lab 1: BPM & Autonomic Pulse Simulator -->
+            <div class="lab-card">
+              <div>
+                <div class="card-meta">
+                  <span class="cat-badge">Lab 01 · Entrainment</span>
+                  <span id="bpm-marking" class="read-time mono">Andante · 76 BPM</span>
+                </div>
+                <h3>BPM &amp; Autonomic Pulse Simulator</h3>
+                <p class="lab-desc">
+                  Adjust musical tempo to hear and feel how rhythmic intervals compare to resting cardiac and respiratory pacing.
+                </p>
+
+                <div class="pulse-display">
+                  <div id="pulse-orb" class="pulse-orb"></div>
+                  <div>
+                    <div id="bpm-readout" class="bpm-readout mono">
+                      76 BPM <span style="font-size: 0.82rem; font-weight: 400; opacity: 0.7">(789 ms interval)</span>
+                    </div>
+                    <div id="autonomic-state" class="autonomic-state">
+                      Resting cardiac window · Parasympathetic bias
+                    </div>
+                  </div>
+                </div>
+
+                <input
+                  id="bpm-slider"
+                  class="bpm-slider"
+                  type="range"
+                  min="45"
+                  max="160"
+                  value="76"
+                  aria-label="Tempo in beats per minute"
+                />
+                <div class="slider-ticks mono">
+                  <span>45 Largo</span>
+                  <span>75 Resting</span>
+                  <span>120 Allegro</span>
+                  <span>160 Presto</span>
+                </div>
+              </div>
+
+              <div class="lab-actions">
+                <button id="bpm-toggle" class="lab-btn-dark" type="button">Start Pulse</button>
+                <button id="bpm-tap" class="lab-btn-ghost" type="button">Tap Tempo</button>
+              </div>
+            </div>
+
+            <!-- Lab 2: Consonance vs. Dissonance Frequency Lab -->
+            <div class="lab-card">
+              <div>
+                <div class="card-meta">
+                  <span class="cat-badge-copper">Lab 02 · Cochlear Ratios</span>
+                  <span id="interval-ratio" class="read-time mono">Ratio 3:2</span>
+                </div>
+                <h3>Consonance vs. Dissonance Lab</h3>
+                <p class="lab-desc">
+                  Compare simple frequency ratios against complex ones to hear how basilar membrane overlap creates smoothness or sensory roughness.
+                </p>
+
+                <div id="interval-buttons" class="interval-grid"></div>
+
+                <canvas id="wave-canvas" class="wave-canvas" width="460" height="96"></canvas>
+                <p id="interval-desc" class="interval-desc"></p>
+              </div>
+
+              <div class="lab-actions">
+                <button id="play-interval" class="lab-btn-teal" type="button">Play Tone Pair (2s)</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- Science Lab Articles -->
+      <section id="articles" class="lab-section">
+        <div class="container">
+          <div class="section-kicker mono">Essays</div>
+          <h2 class="section-title">The Science Lab</h2>
+          <p class="section-sub">
+            Short reading on memory, autonomic physiology, and plasticity. Choose a line of inquiry.
+          </p>
+
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-pill active" data-category="All">All</button>
+            <button class="filter-pill" data-category="Memory & Cognition">Memory &amp; Cognition</button>
+            <button class="filter-pill" data-category="Autonomic Physiology">Autonomic Physiology</button>
+            <button class="filter-pill" data-category="Neuroplasticity">Neuroplasticity</button>
+          </div>
+
+          <div class="articles-grid" id="articlesGrid"></div>
+        </div>
+      </section>
+
+      <!-- FUTURE MODULE PLACEHOLDER: AUDIO LAB -->
       <!--
-        FUTURE MODULE: Audio Lab
-        Mount a self-contained section here when ready. Do not add players yet.
-        <section id="audio-lab" class="module" aria-label="Audio Lab"></section>
+      <section id="audio-lab">
+        <div class="container">
+          <h2>The Piano Audio Vault</h2>
+        </div>
+      </section>
       -->
 
+      <!-- About -->
+      <section id="about">
+        <div class="container">
+          <div class="about-card">
+            <div>
+              <div class="section-kicker mono">The initiative</div>
+              <h2 class="section-title">A reading room for the listening brain.</h2>
+              <p>
+                Keys &amp; Cortex is a student-led publication on the neurobiology of music. The subject is the circuit: how a pressure wave becomes pitch, how a tempo leans on the heart and the vagus nerve, and how memory and attention use structured sound.
+              </p>
+              <p>
+                Each essay is written to be read in one sitting, and each claim is kept to the size of the evidence. This is not a clinic and not a playlist. It is a place to follow the mechanism.
+              </p>
+            </div>
+            <ul class="principles-list">
+              <li><span class="mono">01</span> Mechanisms before metaphors</li>
+              <li><span class="mono">02</span> Claims kept to the size of the evidence</li>
+              <li><span class="mono">03</span> No advertisements</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUTURE MODULE PLACEHOLDER: COMMUNITY & CONTACT -->
       <!--
-        FUTURE MODULE: Community & Contact
-        Mount a self-contained section here when ready. Do not add a contact form yet.
-        <section id="community-contact" class="module" aria-label="Community and Contact"></section>
+      <section id="community">
+        <div class="container">
+          <h2>Community &amp; Song Menu</h2>
+        </div>
+      </section>
       -->
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-row">
-        <strong>Keys & Cortex</strong>
-        <small>Student-led neuro-musicology · No advertisements</small>
+    <footer>
+      <div class="container footer-inner">
+        <strong style="color: #ffffff">Keys &amp; Cortex</strong>
+        <span>Student-led neuro-musicology · No advertisements</span>
       </div>
     </footer>
 
-    <dialog id="reader" aria-labelledby="reader-title">
-      <div class="reader-inner">
-        <div class="reader-tools">
-          <button class="close" type="button" id="reader-close">Close</button>
+    <!-- Reader Modal -->
+    <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <button class="modal-close" id="closeModalBtn">Close</button>
+        <div class="card-meta" style="justify-content: flex-start; gap: 12px">
+          <span class="cat-badge" id="modalCategory"></span>
+          <span class="read-time mono" id="modalMeta"></span>
         </div>
-        <p class="cat-label" id="reader-cat"></p>
-        <h2 id="reader-title"></h2>
-        <p class="meta" id="reader-meta"></p>
-        <p class="standfirst" id="reader-stand"></p>
-        <div class="body" id="reader-body"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="essay-appendix" id="modalAppendix" style="display: none"></div>
       </div>
-    </dialog>
+    </div>
 
-<script>
-      const PATHWAY = [
+    <script>
+      const STATIONS = [
         {
           num: "01",
           short: "Cochlea & Auditory Cortex",
-          kicker: "01  //  Cochlea & Auditory Cortex",
-          title: "From a pressure wave to a pitch map",
-          thesis: "Mechanical sound waves and pitch frequencies are converted into electrical neural signals.",
-          body: "The cochlea is a fluid-filled spiral. A pressure wave moves the basilar membrane at a place that depends on frequency — high pitches near the base, low pitches toward the apex. Hair cells transduce that motion into spikes on the auditory nerve. Auditory cortex, on the superior temporal plane, then builds a cortical representation of pitch, timbre, and onset. Nothing is a song yet. It is a code of place and time."
+          title: "Cochlea & Primary Auditory Cortex",
+          desc: "Pressure waves enter the inner ear and bend hair cells along the basilar membrane, which sorts frequencies by location like an inverted keyboard. Electrical spikes travel via the cochlear nerve and brainstem to Heschl's gyrus, where pitch, harmonic overtones, and rhythmic onset are decoded.",
+          structures: ["Basilar Membrane", "Cochlear Nerve", "Inferior Colliculus", "Heschl's Gyrus"]
         },
         {
           num: "02",
           short: "Brainstem & Autonomic System",
-          kicker: "02  //  Brainstem & Autonomic System",
-          title: "Tempo, before it becomes a feeling",
-          thesis: "Rhythmic entrainment: tempo can lean on heart rate, respiration, and vagus-nerve activity.",
-          body: "Before sound is a conscious pattern, the cochlear nuclei, superior olive, and inferior colliculus are already measuring its intervals. A steady beat gives those hubs a prediction. Within a physiological window, heart rate and breathing can drift toward that period. Faster pulse trains tend to ride with sympathetic arousal. Slower ones, near a resting pace, are more often tied to parasympathetic tone — the vagus nerve tracking a longer breath. Entrainment is a bias, not a switch."
+          title: "Brainstem & Autonomic Entrainment",
+          desc: "Before conscious thought labels a melody, subcortical timing circuits track pulse and tempo. Slow, predictable phrasing encourages vagal tone and steadier heart-rate variability, while sudden dynamic accents or rapid meter nudge sympathetic alertness.",
+          structures: ["Reticular Formation", "Vagus Nerve", "Cardiorespiratory Centers", "Basal Ganglia"]
         },
         {
           num: "03",
           short: "Limbic System & Amygdala",
-          kicker: "03  //  Limbic System & Amygdala",
-          title: "Why tension feels like a body event",
-          thesis: "Consonance, dissonance, and dynamics are linked to dopamine release and emotional regulation.",
-          body: "The auditory system is constantly guessing the next event. Consonance, dissonance, a swell, or a sudden quiet are prediction outcomes as much as they are acoustic facts. Those outcomes reach limbic circuits, including the amygdala and the ventral striatum. Dopamine tracks anticipation and resolution more reliably than a simple label like happy or sad. Dynamics move arousal up or down, which is why musical tension is felt in the body as well as named in the mind."
+          title: "Limbic System & Reward Prediction",
+          desc: "Music gains emotional weight through expectation and resolution. The auditory cortex communicates with the amygdala, orbitofrontal cortex, and ventral striatum, releasing dopamine when a harmonic tension resolves or a familiar motif returns.",
+          structures: ["Amygdala", "Nucleus Accumbens", "Orbitofrontal Cortex", "Insula"]
         },
         {
           num: "04",
           short: "Hippocampus & Prefrontal Cortex",
-          kicker: "04  //  Hippocampus & Prefrontal Cortex",
-          title: "Memory that stays, attention that has a schedule",
-          thesis: "Musical memory networks are remarkably resilient, and structured sound can support executive focus.",
-          body: "The hippocampus binds a melody to context: a room, a person, a year. That is episodic memory. Sequences practiced over time can also be stored procedurally, in loops that include the basal ganglia and motor cortex. The split helps explain why recognition of a tune can outlast the story around it. Structured sound gives the prefrontal cortex a scaffold too — a predictable stream for sequencing, working memory, and the choice to wait. The claim stops there. It is support for focus, not a rewrite of the rest of cognition."
+          title: "Hippocampus & Prefrontal Networks",
+          desc: "Structured rhythm and recurring themes chunk sound into patterns working memory can hold. While the hippocampus binds a tune to personal context, procedural motor loops and anterior cingulate networks often preserve musical recognition even when episodic recall weakens.",
+          structures: ["Hippocampus", "Prefrontal Cortex", "Anterior Cingulate", "Cerebellum"]
         }
       ];
 
-      const FILTERS = ["All Topics", "Memory & Cognition", "Autonomic Physiology", "Neuroplasticity"];
-      const state = { active: 0, filter: "All Topics", items: [] };
+      let activeStation = 0;
+      let allArticles = [];
+      let activeCategory = "All";
 
-      function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text != null) node.textContent = text;
-        return node;
-      }
+      function renderExplorer() {
+        const btnWrap = document.getElementById("stationButtons");
+        const detailWrap = document.getElementById("stationDetail");
+        const counter = document.getElementById("stationCounter");
 
-      function formatDate(iso) {
-        const raw = String(iso || "");
-        const date = new Date(raw.length <= 10 ? raw + "T00:00:00" : raw);
-        if (Number.isNaN(date.getTime())) return raw;
-        return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
-      }
+        counter.textContent = `Station ${STATIONS[activeStation].num} / 04`;
 
-      function listOf(data, arrayKey, objectKey) {
-        const raw = data && data[arrayKey];
-        if (!Array.isArray(raw)) return [];
-        return raw.map((item) => {
-          if (typeof item === "string") return item.trim();
-          if (item && typeof item === "object" && objectKey in item) return String(item[objectKey] || "").trim();
-          return "";
-        }).filter(Boolean);
-      }
+        btnWrap.innerHTML = STATIONS.map(
+          (st, idx) => `
+          <button class="station-btn ${idx === activeStation ? "active" : ""}" data-idx="${idx}">
+            <span class="node-dot"></span>
+            <span class="station-num mono">Station ${st.num}</span>
+            <div class="station-name">${st.short}</div>
+          </button>
+        `
+        ).join("");
 
-      function barClass(category) {
-        if (category === "Autonomic Physiology") return "bar auto";
-        if (category === "Neuroplasticity") return "bar plastic";
-        return "bar memory";
-      }
+        const current = STATIONS[activeStation];
+        detailWrap.innerHTML = `
+          <div>
+            <h3>${current.title}</h3>
+            <p>${current.desc}</p>
+          </div>
+          <div class="anatomy-box">
+            <div class="anatomy-title mono">Key Anatomical Circuits</div>
+            <div class="anatomy-tags">
+              ${current.structures.map((s) => `<span class="anatomy-tag mono">${s}</span>`).join("")}
+            </div>
+          </div>
+        `;
 
-      function renderPathway() {
-        const list = document.getElementById("nodes");
-        list.replaceChildren();
-        PATHWAY.forEach((step, index) => {
-          const item = el("li");
-          const button = el("button", "node");
-          button.type = "button";
-          button.setAttribute("aria-pressed", index === state.active ? "true" : "false");
-          button.append(el("span", "node-mark", step.num), el("span", "node-name", step.short));
-          button.addEventListener("click", () => {
-            state.active = index;
-            renderPathway();
+        btnWrap.querySelectorAll(".station-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeStation = Number(btn.dataset.idx);
+            renderExplorer();
           });
-          item.append(button);
-          list.append(item);
         });
-        const step = PATHWAY[state.active];
-        const plate = document.getElementById("plate");
-        plate.replaceChildren(
-          el("p", "kicker", step.kicker),
-          el("h3", null, step.title),
-          el("p", "thesis", step.thesis),
-          el("p", null, step.body)
+      }
+
+      // --- LAB 01: BPM & AUTONOMIC PULSE SIMULATOR ---
+      let audioCtx = null;
+      let pulseTimer = null;
+      let isPulsing = false;
+      let currentBpm = 76;
+      const tapTimes = [];
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        return audioCtx;
+      }
+
+      function describeTempo(bpm) {
+        if (bpm < 60) return { mark: "Largo", note: "Slow breath pacing · Deep vagal / parasympathetic bias" };
+        if (bpm <= 84) return { mark: "Andante", note: "Resting cardiac window (~60–80 BPM) · Steady autonomic tone" };
+        if (bpm <= 116) return { mark: "Moderato", note: "Brisk walking cadence · Balanced motor entrainment" };
+        return { mark: "Allegro / Presto", note: "Elevated pulse rate · Sympathetic arousal & alertness" };
+      }
+
+      function updateBpmDisplay(bpm) {
+        currentBpm = bpm;
+        const ms = Math.round(60000 / bpm);
+        const info = describeTempo(bpm);
+        document.getElementById("bpm-marking").textContent = `${info.mark} · ${bpm} BPM`;
+        document.getElementById("bpm-readout").innerHTML =
+          `${bpm} BPM <span style="font-size: 0.82rem; font-weight: 400; opacity: 0.7">(${ms} ms interval)</span>`;
+        document.getElementById("autonomic-state").textContent = info.note;
+        document.getElementById("bpm-slider").value = bpm;
+      }
+
+      function triggerBeat() {
+        const orb = document.getElementById("pulse-orb");
+        orb.style.transform = "scale(1.24)";
+        orb.style.boxShadow = "0 0 0 8px rgba(200, 125, 50, 0.25)";
+        setTimeout(() => {
+          orb.style.transform = "scale(1)";
+          orb.style.boxShadow = "none";
+        }, 110);
+
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(320, ctx.currentTime);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      }
+
+      function restartPulseLoop() {
+        clearInterval(pulseTimer);
+        if (!isPulsing) return;
+        triggerBeat();
+        pulseTimer = setInterval(triggerBeat, 60000 / currentBpm);
+      }
+
+      document.getElementById("bpm-slider").addEventListener("input", (e) => {
+        updateBpmDisplay(Number(e.target.value));
+        if (isPulsing) restartPulseLoop();
+      });
+
+      document.getElementById("bpm-toggle").addEventListener("click", (e) => {
+        isPulsing = !isPulsing;
+        e.target.textContent = isPulsing ? "Stop Pulse" : "Start Pulse";
+        if (isPulsing) {
+          restartPulseLoop();
+        } else {
+          clearInterval(pulseTimer);
+        }
+      });
+
+      document.getElementById("bpm-tap").addEventListener("click", () => {
+        const now = Date.now();
+        tapTimes.push(now);
+        if (tapTimes.length > 4) tapTimes.shift();
+        if (tapTimes.length >= 2) {
+          const avgMs = (tapTimes[tapTimes.length - 1] - tapTimes[0]) / (tapTimes.length - 1);
+          const tappedBpm = Math.min(160, Math.max(45, Math.round(60000 / avgMs)));
+          updateBpmDisplay(tappedBpm);
+          if (isPulsing) restartPulseLoop();
+        }
+      });
+
+      // --- LAB 02: CONSONANCE VS. DISSONANCE FREQUENCY LAB ---
+      const INTERVALS = [
+        {
+          name: "Octave",
+          ratio: "2:1",
+          f1: 261.63,
+          f2: 523.25,
+          desc: "2:1 frequency ratio (C4 + C5). Wave peaks align every second cycle, activating distinct cochlear places with minimal critical-band interference."
+        },
+        {
+          name: "Perfect Fifth",
+          ratio: "3:2",
+          f1: 261.63,
+          f2: 392.0,
+          desc: "3:2 frequency ratio (C4 + G4). Simple harmonic alignment produces steady neural phase-locking and perceived consonance."
+        },
+        {
+          name: "Minor Second",
+          ratio: "16:15",
+          f1: 261.63,
+          f2: 277.18,
+          desc: "16:15 ratio (C4 + D♭4). Frequencies sit inside the same cochlear critical band, generating rapid ~15.5 Hz amplitude beating perceived as roughness."
+        },
+        {
+          name: "Tritone",
+          ratio: "45:32",
+          f1: 261.63,
+          f2: 369.99,
+          desc: "45:32 ratio (C4 + F♯4). Complex overtone overlap delays harmonic resolution, elevating auditory prediction tension."
+        }
+      ];
+
+      let activeInterval = 1;
+
+      function drawWaveform(item) {
+        const canvas = document.getElementById("wave-canvas");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        const ratioFactor = item.f2 / item.f1;
+        ctx.strokeStyle = "#E2A463";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x < w; x++) {
+          const t = (x / w) * Math.PI * 10;
+          const y = (Math.sin(t) + Math.sin(t * ratioFactor)) * 0.5;
+          const py = h / 2 - y * (h * 0.36);
+          if (x === 0) ctx.moveTo(x, py);
+          else ctx.lineTo(x, py);
+        }
+        ctx.stroke();
+      }
+
+      function renderIntervals() {
+        const wrap = document.getElementById("interval-buttons");
+        wrap.replaceChildren();
+        INTERVALS.forEach((item, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `interval-btn ${idx === activeInterval ? "active" : ""}`;
+          btn.textContent = `${item.name} (${item.ratio})`;
+          btn.addEventListener("click", () => {
+            activeInterval = idx;
+            renderIntervals();
+          });
+          wrap.append(btn);
+        });
+
+        const current = INTERVALS[activeInterval];
+        document.getElementById("interval-ratio").textContent = `Ratio ${current.ratio}`;
+        document.getElementById("interval-desc").textContent = current.desc;
+        drawWaveform(current);
+      }
+
+      document.getElementById("play-interval").addEventListener("click", () => {
+        const current = INTERVALS[activeInterval];
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        [current.f1, current.f2].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.95);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.0);
+        });
+      });
+
+      // --- ARTICLES & READER MODAL ---
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatSourceItem(item) {
+        const text = typeof item === "string" ? item : item?.source || "";
+        const escaped = escapeHtml(text);
+        return escaped.replace(
+          /(https?:\/\/[^\s<]+)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
         );
       }
 
-      function renderPills() {
-        const row = document.getElementById("pills");
-        row.replaceChildren();
-        FILTERS.forEach((name) => {
-          const button = el("button", "pill", name);
-          button.type = "button";
-          button.setAttribute("aria-pressed", name === state.filter ? "true" : "false");
-          button.addEventListener("click", () => {
-            state.filter = name;
-            renderPills();
-            renderCards();
-          });
-          row.append(button);
-        });
+      async function openArticle(articleSummary) {
+        const modal = document.getElementById("readerModal");
+        const modalCategory = document.getElementById("modalCategory");
+        const modalMeta = document.getElementById("modalMeta");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalSummary = document.getElementById("modalSummary");
+        const modalBody = document.getElementById("modalBody");
+        const modalAppendix = document.getElementById("modalAppendix");
+
+        let article = articleSummary;
+        if (!Array.isArray(article.paragraphs) && article.slug) {
+          try {
+            const res = await fetch(`articles/${article.slug}.json`);
+            if (res.ok) {
+              article = await res.json();
+            }
+          } catch (_) {}
+        }
+
+        modalCategory.textContent = article.category || "Neuro-Musicology";
+        modalMeta.textContent = [article.date, article.readTime].filter(Boolean).join(" · ");
+        modalTitle.textContent = article.title || "";
+        modalSummary.textContent = article.summary || "";
+
+        const paragraphs = Array.isArray(article.paragraphs)
+          ? article.paragraphs.map((p) => (typeof p === "string" ? p : p?.paragraph)).filter(Boolean)
+          : [];
+        modalBody.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+        const takeaways = Array.isArray(article.takeaways)
+          ? article.takeaways.map((t) => (typeof t === "string" ? t : t?.takeaway)).filter(Boolean)
+          : [];
+        const sources = Array.isArray(article.sources)
+          ? article.sources.map((s) => (typeof s === "string" ? s : s?.source)).filter(Boolean)
+          : [];
+
+        let appendixHtml = "";
+        if (takeaways.length > 0) {
+          appendixHtml += `
+            <div class="takeaways-box">
+              <h4 class="mono">Key Takeaways</h4>
+              <ul>${takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+            </div>
+          `;
+        }
+        if (sources.length > 0) {
+          appendixHtml += `
+            <div class="sources-box">
+              <h4 class="mono">Sources &amp; Further Reading</h4>
+              <ol>${sources.map((s) => `<li>${formatSourceItem(s)}</li>`).join("")}</ol>
+            </div>
+          `;
+        }
+
+        if (appendixHtml) {
+          modalAppendix.innerHTML = appendixHtml;
+          modalAppendix.style.display = "grid";
+        } else {
+          modalAppendix.innerHTML = "";
+          modalAppendix.style.display = "none";
+        }
+
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
       }
 
-      function renderCards() {
-        const grid = document.getElementById("grid");
-        const items = state.items.filter((item) => state.filter === "All Topics" || item.category === state.filter);
-        grid.replaceChildren();
-        if (items.length === 0) {
-          grid.append(el("p", "status", "No essays in this category yet."));
+      function closeModal() {
+        document.getElementById("readerModal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderArticles() {
+        const grid = document.getElementById("articlesGrid");
+        const filtered =
+          activeCategory === "All"
+            ? allArticles
+            : allArticles.filter((a) => a.category === activeCategory);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="color: var(--slate);">No essays in this category yet.</p>`;
           return;
         }
-        items.forEach((item) => {
-          const card = el("button", "card");
-          card.type = "button";
-          const body = el("span", "card-body");
-          const top = el("span", "card-top");
-          top.append(el("span", "badge-sage", item.category), el("span", "read", item.readTime));
-          const foot = el("span", "card-foot");
-          foot.append(el("span", null, formatDate(item.date)), el("strong", null, "Read essay"));
-          body.append(top, el("h3", null, item.title), el("p", "summary", item.summary), foot);
-          card.append(el("span", barClass(item.category)), body);
-          card.addEventListener("click", () => openArticle(item.slug));
-          const wrap = el("article");
-          wrap.append(card);
-          grid.append(wrap);
+
+        grid.innerHTML = filtered
+          .map(
+            (art, i) => `
+          <article class="article-card">
+            <div>
+              <div class="card-meta">
+                <span class="cat-badge">${escapeHtml(art.category)}</span>
+                <span class="read-time mono">${escapeHtml(art.readTime || "")}</span>
+              </div>
+              <h3>${escapeHtml(art.title)}</h3>
+              <p>${escapeHtml(art.summary)}</p>
+            </div>
+            <button class="read-btn" data-index="${i}">Read essay &rarr;</button>
+          </article>
+        `
+          )
+          .join("");
+
+        grid.querySelectorAll(".read-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openArticle(filtered[Number(btn.dataset.index)]);
+          });
         });
       }
 
       async function loadArticles() {
-        const status = document.getElementById("lab-status");
         try {
           const res = await fetch("articles/manifest.json");
-          if (!res.ok) throw new Error("manifest");
           const data = await res.json();
-          state.items = Array.isArray(data.items) ? data.items.slice() : [];
-          state.items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-          renderCards();
-        } catch {
-          document.getElementById("grid").replaceChildren();
-          status.hidden = false;
-          status.textContent = "The Science Lab could not load essays. Refresh the page to try again.";
+          allArticles = Array.isArray(data) ? data : data.items || data.articles || [];
+          allArticles.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          renderArticles();
+        } catch (err) {
+          document.getElementById("articlesGrid").innerHTML =
+            `<p style="color: var(--slate);">Unable to load essays right now.</p>`;
         }
       }
 
-      const reader = document.getElementById("reader");
-
-      function makeAppendixBox(headingText, items, ordered, accentColor) {
-        const box = document.createElement("div");
-        box.style.cssText = `margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 10px; background: rgba(22, 34, 47, 0.04); border: 1px solid rgba(22, 34, 47, 0.12); border-left: 4px solid ${accentColor};`;
-        const heading = document.createElement("h4");
-        heading.textContent = headingText;
-        heading.style.cssText = "margin: 0 0 0.65rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;";
-        const list = document.createElement(ordered ? "ol" : "ul");
-        list.style.cssText = "margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; font-size: 0.92rem; line-height: 1.55;";
-        items.forEach((text) => {
-          const li = document.createElement("li");
-          const urlMatch = text.match(/(https?:\/\/[^\s]+)/);
-          if (urlMatch) {
-            const url = urlMatch[1];
-            const parts = text.split(url);
-            li.append(document.createTextNode(parts[0]));
-            const link = document.createElement("a");
-            link.href = url;
-            link.textContent = url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.style.cssText = "color: #1B5E6B; text-decoration: underline; word-break: break-all;";
-            li.append(link);
-            if (parts[1]) li.append(document.createTextNode(parts[1]));
-          } else {
-            li.textContent = text;
-          }
-          list.append(li);
-        });
-        box.append(heading, list);
-        return box;
-      }
-
-      async function openArticle(slug) {
-        const title = document.getElementById("reader-title");
-        const cat = document.getElementById("reader-cat");
-        const meta = document.getElementById("reader-meta");
-        const stand = document.getElementById("reader-stand");
-        const body = document.getElementById("reader-body");
-        cat.textContent = "";
-        meta.textContent = "";
-        stand.textContent = "";
-        body.replaceChildren();
-        title.textContent = "Opening the essay…";
-        if (!reader.open) reader.showModal();
-        try {
-          const res = await fetch("articles/" + slug + ".json");
-          if (!res.ok) throw new Error("article");
-          const data = await res.json();
-          const paragraphs = listOf(data, "paragraphs", "paragraph");
-          const takeaways = listOf(data, "takeaways", "takeaway");
-          const sources = listOf(data, "sources", "source");
-          if (!data.title || paragraphs.length === 0) throw new Error("shape");
-          cat.textContent = data.category || "";
-          title.textContent = data.title;
-          meta.textContent = formatDate(data.date) + " · " + (data.readTime || "");
-          stand.textContent = data.summary || "";
-          paragraphs.forEach((text, index) => {
-            body.append(el("p", index === 0 ? "drop" : null, text));
-          });
-          if (takeaways.length > 0) {
-            body.append(makeAppendixBox("Key Takeaways", takeaways, false, "#1B5E6B"));
-          }
-          if (sources.length > 0) {
-            body.append(makeAppendixBox("Sources & Further Reading", sources, true, "#C87D32"));
-          }
-        } catch {
-          title.textContent = "This essay did not open";
-          stand.textContent = "The file could not be read. Return to The Science Lab and try another card.";
-        }
-        reader.scrollTop = 0;
-      }
-
-      document.getElementById("reader-close").addEventListener("click", () => reader.close());
-      reader.addEventListener("click", (event) => {
-        if (event.target === reader) reader.close();
+      document.getElementById("filterBar").addEventListener("click", (e) => {
+        if (!e.target.classList.contains("filter-pill")) return;
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.category;
+        renderArticles();
       });
 
-      const menuBtn = document.querySelector(".menu-btn");
-      const nav = document.getElementById("primary-nav");
-      menuBtn.addEventListener("click", () => {
-        const open = nav.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("readerModal").addEventListener("click", (e) => {
+        if (e.target.id === "readerModal") closeModal();
       });
-      nav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          nav.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
       });
 
-      renderPathway();
-      renderPills();
+      renderExplorer();
+      updateBpmDisplay(76);
+      renderIntervals();
       loadArticles();
     </script>
   </body>
 </html>
-
