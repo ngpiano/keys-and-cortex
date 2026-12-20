@@ -29,7 +29,6 @@ collections:
           - "Autonomic Physiology"
           - "Neuroplasticity"
       - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
-      - { label: "Read Time (e.g. 4 min)", name: "readTime", widget: "string" }
       - { label: "Short Summary", name: "summary", widget: "text" }
       - label: "Paragraphs"
         name: "paragraphs"
