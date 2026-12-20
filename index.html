@@ -1479,7 +1479,7 @@
         }
 
         modalCategory.textContent = article.category || "Music & Brain Science";
-        modalMeta.textContent = [article.date, article.readTime].filter(Boolean).join(" · ");
+        modalMeta.textContent = [article.date, article.readTime || articleSummary.readTime].filter(Boolean).join(" · ");
         modalTitle.textContent = article.title || "";
         modalSummary.textContent = article.summary || "";
 
