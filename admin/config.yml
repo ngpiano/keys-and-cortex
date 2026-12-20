@@ -30,9 +30,23 @@ collections:
           - "Neuroplasticity"
       - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
       - { label: "Short Summary", name: "summary", widget: "text" }
-      - label: "Paragraphs"
+      - label: "Article Body"
+        name: "body"
+        widget: "markdown"
+        required: false
+        buttons:
+          - "bold"
+          - "italic"
+          - "heading-two"
+          - "heading-three"
+          - "quote"
+          - "bulleted-list"
+          - "numbered-list"
+          - "link"
+      - label: "Paragraphs (Legacy — use Article Body for new stories)"
         name: "paragraphs"
         widget: "list"
+        required: false
         field: { label: "Paragraph", name: "paragraph", widget: "text" }
       - label: "Key Takeaways (Optional)"
         name: "takeaways"
