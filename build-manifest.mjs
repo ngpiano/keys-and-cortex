@@ -9,6 +9,25 @@ const names = (await readdir(dir)).filter(
 );
 
 const items = [];
+function estimateReadTime(data) {
+  const toText = (list, key) =>
+    Array.isArray(list)
+      ? list.map((item) => (typeof item === "string" ? item : item?.[key] || "")).join(" ")
+      : "";
+
+  const allText = [
+    data.title || "",
+    data.summary || "",
+    toText(data.paragraphs, "paragraph"),
+    toText(data.takeaways, "takeaway"),
+  ]
+    .join(" ")
+    .trim();
+
+  const words = allText ? allText.split(/\s+/).length : 0;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
 for (const name of names) {
   const data = JSON.parse(await readFile(join(dir, name), "utf8"));
   if (!data || typeof data !== "object" || !Array.isArray(data.paragraphs)) continue;
@@ -19,7 +38,7 @@ for (const name of names) {
     title: data.title,
     category: data.category,
     date: data.date,
-    readTime: data.readTime,
+    readTime: estimateReadTime(data),
     summary: data.summary,
   });
 }
