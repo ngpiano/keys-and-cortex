@@ -1458,7 +1458,55 @@
           '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
         );
       }
+function formatInline(text) {
+        return escapeHtml(text)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
 
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        let html = "";
+        let inUl = false;
+        let inOl = false;
+
+        const closeLists = () => {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (inOl) { html += "</ol>"; inOl = false; }
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            closeLists();
+            continue;
+          }
+          if (line.startsWith("### ")) {
+            closeLists();
+            html += `<h3>${formatInline(line.slice(4))}</h3>`;
+          } else if (line.startsWith("## ")) {
+            closeLists();
+            html += `<h2>${formatInline(line.slice(3))}</h2>`;
+          } else if (line.startsWith("> ")) {
+            closeLists();
+            html += `<blockquote>${formatInline(line.slice(2))}</blockquote>`;
+          } else if (/^[-*]\s+/.test(line)) {
+            if (inOl) { html += "</ol>"; inOl = false; }
+            if (!inUl) { html += "<ul>"; inUl = true; }
+            html += `<li>${formatInline(line.replace(/^[-*]\s+/, ""))}</li>`;
+          } else if (/^\d+\.\s+/.test(line)) {
+            if (inUl) { html += "</ul>"; inUl = false; }
+            if (!inOl) { html += "<ol>"; inOl = true; }
+            html += `<li>${formatInline(line.replace(/^\d+\.\s+/, ""))}</li>`;
+          } else {
+            closeLists();
+            html += `<p>${formatInline(line)}</p>`;
+          }
+        }
+        closeLists();
+        return html;
+      }
       async function openArticle(articleSummary) {
         const modal = document.getElementById("readerModal");
         const modalCategory = document.getElementById("modalCategory");
@@ -1469,7 +1517,10 @@
         const modalAppendix = document.getElementById("modalAppendix");
 
         let article = articleSummary;
-        if (!Array.isArray(article.paragraphs) && article.slug) {
+        const hasFullBody =
+          (typeof article.body === "string" && article.body.trim().length > 0) ||
+          Array.isArray(article.paragraphs);
+        if (!hasFullBody && article.slug) {
           try {
             const res = await fetch(`articles/${article.slug}.json`);
             if (res.ok) {
@@ -1486,7 +1537,11 @@
         const paragraphs = Array.isArray(article.paragraphs)
           ? article.paragraphs.map((p) => (typeof p === "string" ? p : p?.paragraph)).filter(Boolean)
           : [];
-        modalBody.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        if (typeof article.body === "string" && article.body.trim().length > 0) {
+          modalBody.innerHTML = renderMarkdown(article.body);
+        } else {
+          modalBody.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        }
 
         const takeaways = Array.isArray(article.takeaways)
           ? article.takeaways.map((t) => (typeof t === "string" ? t : t?.takeaway)).filter(Boolean)
