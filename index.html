@@ -607,7 +607,7 @@
       </div>
     </dialog>
 
-    <script>
+<script>
       const PATHWAY = [
         {
           num: "01",
@@ -660,12 +660,12 @@
         return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
       }
 
-      function paragraphsOf(data) {
-        const raw = data && data.paragraphs;
+      function listOf(data, arrayKey, objectKey) {
+        const raw = data && data[arrayKey];
         if (!Array.isArray(raw)) return [];
         return raw.map((item) => {
           if (typeof item === "string") return item.trim();
-          if (item && typeof item === "object" && "paragraph" in item) return String(item.paragraph || "").trim();
+          if (item && typeof item === "object" && objectKey in item) return String(item[objectKey] || "").trim();
           return "";
         }).filter(Boolean);
       }
@@ -761,6 +761,38 @@
 
       const reader = document.getElementById("reader");
 
+      function makeAppendixBox(headingText, items, ordered, accentColor) {
+        const box = document.createElement("div");
+        box.style.cssText = `margin-top: 1.5rem; padding: 1.1rem 1.25rem; border-radius: 10px; background: rgba(22, 34, 47, 0.04); border: 1px solid rgba(22, 34, 47, 0.12); border-left: 4px solid ${accentColor};`;
+        const heading = document.createElement("h4");
+        heading.textContent = headingText;
+        heading.style.cssText = "margin: 0 0 0.65rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8;";
+        const list = document.createElement(ordered ? "ol" : "ul");
+        list.style.cssText = "margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; font-size: 0.92rem; line-height: 1.55;";
+        items.forEach((text) => {
+          const li = document.createElement("li");
+          const urlMatch = text.match(/(https?:\/\/[^\s]+)/);
+          if (urlMatch) {
+            const url = urlMatch[1];
+            const parts = text.split(url);
+            li.append(document.createTextNode(parts[0]));
+            const link = document.createElement("a");
+            link.href = url;
+            link.textContent = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.style.cssText = "color: #1B5E6B; text-decoration: underline; word-break: break-all;";
+            li.append(link);
+            if (parts[1]) li.append(document.createTextNode(parts[1]));
+          } else {
+            li.textContent = text;
+          }
+          list.append(li);
+        });
+        box.append(heading, list);
+        return box;
+      }
+
       async function openArticle(slug) {
         const title = document.getElementById("reader-title");
         const cat = document.getElementById("reader-cat");
@@ -777,7 +809,9 @@
           const res = await fetch("articles/" + slug + ".json");
           if (!res.ok) throw new Error("article");
           const data = await res.json();
-          const paragraphs = paragraphsOf(data);
+          const paragraphs = listOf(data, "paragraphs", "paragraph");
+          const takeaways = listOf(data, "takeaways", "takeaway");
+          const sources = listOf(data, "sources", "source");
           if (!data.title || paragraphs.length === 0) throw new Error("shape");
           cat.textContent = data.category || "";
           title.textContent = data.title;
@@ -786,6 +820,12 @@
           paragraphs.forEach((text, index) => {
             body.append(el("p", index === 0 ? "drop" : null, text));
           });
+          if (takeaways.length > 0) {
+            body.append(makeAppendixBox("Key Takeaways", takeaways, false, "#1B5E6B"));
+          }
+          if (sources.length > 0) {
+            body.append(makeAppendixBox("Sources & Further Reading", sources, true, "#C87D32"));
+          }
         } catch {
           title.textContent = "This essay did not open";
           stand.textContent = "The file could not be read. Return to The Science Lab and try another card.";
@@ -817,3 +857,4 @@
     </script>
   </body>
 </html>
+
