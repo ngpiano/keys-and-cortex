@@ -7,7 +7,10 @@ publish_mode: editorial_workflow
 
 media_folder: "media"
 public_folder: "/media"
-
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
 collections:
   - name: "articles"
     label: "Articles"
@@ -18,7 +21,6 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Slug (URL-friendly name, e.g. sleep-and-rhythm)", name: "slug", widget: "string" }
       - label: "Category"
         name: "category"
         widget: "select"
