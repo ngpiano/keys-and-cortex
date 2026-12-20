@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keys & Cortex</title>
+    <meta
+      name="description"
+      content="Keys & Cortex is a student-led publication exploring the neurobiology of music, memory, and cognition."
+    />
+    <meta name="theme-color" content="#16222F" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #16222f;
+        --navy-2: #1d2c3c;
+        --parchment: #f6f3ec;
+        --card: #ffffff;
+        --line: #e2ddd2;
+        --ink: #1c1915;
+        --muted: #5e584e;
+        --mist: #d7d1c6;
+        --teal: #1b5e6b;
+        --teal-deep: #134851;
+        --amber: #c87d32;
+        --sage: #4f6d63;
+        --sage-soft: #e7eeeb;
+        --navy-line: #314556;
+        --shadow: 0 1px 2px rgb(22 34 47 / 0.05), 0 14px 34px rgb(22 34 47 / 0.06);
+        --lift: 0 18px 44px rgb(22 34 47 / 0.13);
+        --glow: 0 0 0 6px rgb(200 125 50 / 0.28), 0 0 22px rgb(200 125 50 / 0.42);
+        --serif: "Fraunces", "Iowan Old Style", Palatino, serif;
+        --sans: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --radius: 1.15rem;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--parchment);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      img, svg { max-width: 100%; }
+      button, a { font: inherit; }
+      button { cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+      .wrap { width: min(72rem, calc(100% - 2.5rem)); margin-inline: auto; }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgb(22 34 47 / 0.8);
+        color: var(--parchment);
+        border-bottom: 1px solid var(--navy-line);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+      .nav-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 4.5rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 560; letter-spacing: -0.02em; }
+      .brand small {
+        display: block;
+        max-width: 11rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-top: 0.2rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--mist);
+      }
+      .mark { width: 2.25rem; height: 2.25rem; color: var(--amber); flex: none; }
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        border-radius: 999px;
+        border: 1px solid var(--navy-line);
+        background: transparent;
+        color: var(--parchment);
+      }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        padding: 0.35rem 0.75rem 0.75rem;
+        background: var(--navy);
+        border-bottom: 1px solid var(--navy-line);
+      }
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0 0.75rem;
+        color: var(--parchment);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        border-radius: 999px;
+      }
+      .nav-links a:hover { color: var(--amber); }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: var(--parchment);
+        background-color: var(--navy);
+        background-image: radial-gradient(rgb(246 243 236 / 0.15) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .hero-waves {
+        position: absolute;
+        right: -4rem;
+        top: 1.5rem;
+        width: min(34rem, 80vw);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        gap: 3rem;
+        padding: 4rem 0 4.5rem;
+      }
+      .badge {
+        display: inline-block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgb(27 94 107 / 0.7);
+        border-radius: 999px;
+        background: rgb(27 94 107 / 0.15);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mist);
+      }
+      h1 {
+        margin: 1.4rem 0 0;
+        font-family: var(--serif);
+        font-weight: 650;
+        font-size: clamp(3rem, 8vw, 5.4rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      h1 em { font-style: italic; font-weight: 560; color: var(--amber); }
+      .sub {
+        margin: 1.4rem 0 0;
+        max-width: 38rem;
+        font-family: var(--serif);
+        font-size: clamp(1.25rem, 2vw, 1.6rem);
+        line-height: 1.3;
+        text-wrap: balance;
+      }
+      .lede { margin: 1rem 0 0; max-width: 38rem; color: var(--mist); text-wrap: pretty; }
+      .cta-row { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.8rem; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0 1.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+      .btn-primary { background: var(--teal); color: var(--parchment); }
+      .btn-primary:hover { background: var(--teal-deep); }
+      .btn-ghost { border: 1px solid var(--mist); color: var(--parchment); }
+      .btn-ghost:hover { border-color: var(--parchment); }
+      .fig-label, .eyebrow {
+        margin: 0;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .fig-label { color: var(--mist); }
+      .eyebrow { color: var(--teal); }
+      .callouts { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+      .callouts li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.75rem; color: var(--mist); font-size: 0.92rem; }
+      .callouts span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+      section { scroll-margin-top: 5.5rem; }
+      .explorer, .lab { padding: 4.5rem 0; }
+      .lab { border-top: 1px solid var(--line); }
+      h2 {
+        margin: 0.7rem 0 0;
+        max-width: 22ch;
+        font-family: var(--serif);
+        font-weight: 560;
+        font-size: clamp(2.1rem, 4vw, 3.2rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      .deck { margin: 1rem 0 0; max-width: 40rem; color: var(--muted); font-size: 1.05rem; text-wrap: pretty; }
+      .pathway { position: relative; margin-top: 2.4rem; }
+      .spine-h, .spine-v { position: absolute; background: var(--line); }
+      .spine-h { display: none; }
+      .spine-v { top: 0.4rem; bottom: 0.4rem; left: 1.7rem; width: 1px; }
+      .nodes { list-style: none; position: relative; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+      .node {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+      }
+      .node-mark {
+        display: grid;
+        place-items: center;
+        width: 3.5rem;
+        height: 3.5rem;
+        flex: none;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--teal);
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        position: relative;
+      }
+      .node[aria-pressed="true"] .node-mark {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: var(--navy);
+        box-shadow: var(--glow);
+      }
+      .node-name { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; }
+      .plate {
+        margin-top: 1.6rem;
+        padding: 1.5rem;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .kicker { margin: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+      .plate h3 { margin: 0.7rem 0 0; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 560; line-height: 1.15; text-wrap: balance; }
+      .thesis { margin: 0.9rem 0 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--teal); text-wrap: pretty; }
+      .plate p:last-child { margin: 0.9rem 0 0; max-width: 46rem; color: var(--muted); text-wrap: pretty; }
+      .caption { margin: 0.9rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+      .lab-head { display: grid; gap: 0.8rem; }
+      .lab-head p { margin: 0; max-width: 28rem; color: var(--muted); text-wrap: pretty; }
+      .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
+      .pill {
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+      .pill[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--parchment); font-weight: 600; }
+      .grid { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
+      .card {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+        color: inherit;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover { transform: translateY(-4px); box-shadow: var(--lift); }
+      .bar { height: 4px; width: 100%; }
+      .bar.memory { background: var(--teal); }
+      .bar.auto { background: var(--amber); }
+      .bar.plastic { background: var(--sage); }
+      .card-body { display: flex; flex-direction: column; gap: 0.9rem; flex: 1; padding: 1.35rem 1.35rem 1.2rem; }
+      .card-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
+      .badge-sage {
+        border-radius: 999px;
+        background: var(--sage-soft);
+        color: var(--sage);
+        padding: 0.25rem 0.6rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+      }
+      .read { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding-top: 0.25rem; }
+      .card h3 { margin: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 560; line-height: 1.2; text-wrap: balance; }
+      .card .summary { margin: 0; color: var(--muted); font-size: 0.95rem; text-wrap: pretty; }
+      .card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 0.4rem; }
+      .card-foot span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+      .card-foot strong { color: var(--teal); font-size: 0.92rem; }
+      .skeleton {
+        height: 18rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: linear-gradient(90deg, var(--card), #f3efe6, var(--card));
+        background-size: 200% 100%;
+        animation: shine 1.2s ease infinite;
+      }
+      @keyframes shine { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+      .status { margin-top: 1.5rem; }
+      .about { background: var(--navy); color: var(--parchment); padding: 4.5rem 0; }
+      .about .eyebrow { color: var(--amber); }
+      .about-grid { display: grid; gap: 2rem; }
+      .about-copy { color: var(--mist); text-wrap: pretty; }
+      .about-copy p { margin: 0 0 1rem; }
+      .principles { list-style: none; margin: 1.4rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--navy-line); display: grid; gap: 0.8rem; }
+      .principles li { display: flex; gap: 1rem; align-items: center; color: var(--parchment); }
+      .principles span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--amber); }
+      .footer {
+        background: var(--navy);
+        color: var(--mist);
+        border-top: 1px solid rgb(200 125 50 / 0.5);
+        padding: 2rem 0 5.5rem;
+      }
+      .footer-row { display: flex; flex-direction: column; gap: 0.4rem; }
+      .footer strong { font-family: var(--serif); font-weight: 560; font-size: 1.15rem; color: var(--parchment); }
+      .footer small { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; }
+      #reader {
+        width: min(44rem, calc(100vw - 2rem));
+        max-height: min(88dvh, 56rem);
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--ink);
+        box-shadow: var(--lift);
+      }
+      #reader::backdrop { background: rgb(22 34 47 / 0.66); }
+      .reader-inner { padding: 1.25rem 1.4rem 2.6rem; }
+      .close {
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        font-weight: 600;
+      }
+      .reader-tools { display: flex; justify-content: flex-end; }
+      #reader h2 { max-width: none; margin-top: 0.8rem; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+      .meta { margin: 0.8rem 0 0; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+      .standfirst { margin: 1.3rem 0 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--teal); text-wrap: pretty; }
+      .body p { font-size: 1.05rem; line-height: 1.7; text-wrap: pretty; }
+      .drop::first-letter {
+        float: left;
+        margin: 0.15rem 0.5rem 0 0;
+        font-family: var(--serif);
+        font-size: 3.3rem;
+        font-weight: 650;
+        line-height: 0.78;
+        color: var(--teal);
+      }
+      .cat-label { margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); }
+      .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      @media (min-width: 720px) {
+        .brand small { max-width: none; }
+        .cta-row { flex-direction: row; }
+        .grid { grid-template-columns: 1fr 1fr; }
+        .about-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+        .footer-row { flex-direction: row; justify-content: space-between; align-items: center; }
+        .reader-inner { padding: 1.6rem 2.4rem 3rem; }
+      }
+      @media (min-width: 960px) {
+        .menu-btn { display: none; }
+        .nav-links, .nav-links.open {
+          display: flex;
+          flex-direction: row;
+          position: static;
+          padding: 0;
+          background: transparent;
+          border: 0;
+          gap: 0.15rem;
+        }
+        .hero-grid { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 5.5rem 0; }
+        .spine-v { display: none; }
+        .spine-h { display: block; top: 1.7rem; left: 8%; right: 8%; height: 1px; }
+        .nodes { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .node { flex-direction: column; text-align: center; }
+        .grid { grid-template-columns: 1fr 1fr 1fr; }
+        .lab-head { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
+      }
+      @media (max-width: 640px) {
+        #reader {
+          width: 100vw;
+          max-width: 100vw;
+          height: 100dvh;
+          max-height: 100dvh;
+          margin: 0;
+          border: 0;
+          border-radius: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .card:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-bar">
+        <a class="brand" href="#top">
+          <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="2.4" fill="currentColor" />
+            <path d="M8 18a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M4.5 18a13.5 13.5 0 0 1 27 0" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.55" />
+          </svg>
+          <span>
+            <strong>Keys & Cortex</strong>
+            <small>Vol. I · The listening brain</small>
+          </span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr">Menu</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </button>
+        <nav id="primary-nav" class="nav-links" aria-label="Primary">
+          <a href="#explorer">Brain Explorer</a>
+          <a href="#articles">Articles</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <svg class="hero-waves" viewBox="0 0 480 480" aria-hidden="true">
+          <g fill="none" stroke="#F6F3EC">
+            <circle cx="240" cy="240" r="40" />
+            <circle cx="240" cy="240" r="90" />
+            <circle cx="240" cy="240" r="140" />
+            <circle cx="240" cy="240" r="190" />
+          </g>
+        </svg>
+        <div class="wrap hero-grid">
+          <div>
+            <p class="badge">Neuro-musicology & cognitive science</p>
+            <h1>Keys <em>&</em> Cortex</h1>
+            <p class="sub">Exploring the Neurobiology of Music, Memory, and Cognition</p>
+            <p class="lede">
+              A student-led reading room on the circuit itself: how organized sound becomes
+              electrical code, bodily timing, feeling, and memory.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#explorer">Explore the pathway</a>
+              <a class="btn btn-ghost" href="#articles">Read the Science Lab</a>
+            </div>
+          </div>
+          <figure>
+            <figcaption class="fig-label">Fig. 00 · Acoustic field</figcaption>
+            <svg viewBox="0 0 480 400" role="img" aria-label="Concentric pressure waves radiating from a sound source">
+              <g fill="none" stroke="#F6F3EC" stroke-width="1.15">
+                <circle cx="240" cy="190" r="28" opacity="0.9" />
+                <circle cx="240" cy="190" r="68" opacity="0.5" />
+                <circle cx="240" cy="190" r="110" opacity="0.36" />
+                <circle cx="240" cy="190" r="152" opacity="0.24" />
+                <circle cx="240" cy="190" r="186" opacity="0.16" />
+              </g>
+              <path d="M240 4a186 186 0 0 1 160 90" fill="none" stroke="#C87D32" stroke-width="1.7" />
+              <path d="M70 280a150 150 0 0 1 24-140" fill="none" stroke="#1B5E6B" stroke-width="1.7" />
+              <circle cx="240" cy="190" r="5.5" fill="#C87D32" />
+            </svg>
+            <ul class="callouts">
+              <li><span>Hz</span> Frequency sorted by place along the basilar membrane</li>
+              <li><span>ms</span> Phase locking carries fine timing into the nerve</li>
+              <li><span>Ctx</span> Auditory cortex remaps pitch, timbre, and onset</li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="explorer" id="explorer">
+        <div class="wrap">
+          <p class="eyebrow">Brain Explorer · Figure 01</p>
+          <h2>Auditory-to-Brain Pathway</h2>
+          <p class="deck">
+            How sound becomes emotion and memory. Four stations, from a mechanical wave in
+            the ear to the networks that keep a melody and steady attention.
+          </p>
+          <div class="pathway">
+            <div class="spine-h" aria-hidden="true"></div>
+            <div class="spine-v" aria-hidden="true"></div>
+            <ol class="nodes" id="nodes"></ol>
+          </div>
+          <article class="plate" id="plate"></article>
+          <p class="caption">Figure 1. Select a station. The copper node is the circuit in view.</p>
+        </div>
+      </section>
+
+      <section class="lab" id="articles">
+        <div class="wrap">
+          <p class="eyebrow">Essays</p>
+          <div class="lab-head">
+            <h2>The Science Lab</h2>
+            <p>Short reading on memory, autonomic physiology, and plasticity. Choose a line of inquiry.</p>
+          </div>
+          <div class="pills" id="pills" role="group" aria-label="Filter essays"></div>
+          <p class="status" id="lab-status" hidden></p>
+          <div class="grid" id="grid">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="wrap about-grid">
+          <div>
+            <p class="eyebrow">The initiative</p>
+            <h2>A reading room for the listening brain.</h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              Keys & Cortex is a student-led publication on the neurobiology of music. The
+              subject is the circuit: how a pressure wave becomes pitch, how a tempo leans
+              on the heart and the vagus nerve, and how memory and attention use structured
+              sound.
+            </p>
+            <p>
+              Each essay is written to be read in one sitting, and each claim is kept to the
+              size of the evidence. This is not a clinic and not a playlist. It is a place
+              to follow the mechanism.
+            </p>
+            <ul class="principles">
+              <li><span>01</span> Mechanisms before metaphors</li>
+              <li><span>02</span> Claims kept to the size of the evidence</li>
+              <li><span>03</span> No advertisements</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        FUTURE MODULE: Audio Lab
+        Mount a self-contained section here when ready. Do not add players yet.
+        <section id="audio-lab" class="module" aria-label="Audio Lab"></section>
+      -->
+
+      <!--
+        FUTURE MODULE: Community & Contact
+        Mount a self-contained section here when ready. Do not add a contact form yet.
+        <section id="community-contact" class="module" aria-label="Community and Contact"></section>
+      -->
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <strong>Keys & Cortex</strong>
+        <small>Student-led neuro-musicology · No advertisements</small>
+      </div>
+    </footer>
+
+    <dialog id="reader" aria-labelledby="reader-title">
+      <div class="reader-inner">
+        <div class="reader-tools">
+          <button class="close" type="button" id="reader-close">Close</button>
+        </div>
+        <p class="cat-label" id="reader-cat"></p>
+        <h2 id="reader-title"></h2>
+        <p class="meta" id="reader-meta"></p>
+        <p class="standfirst" id="reader-stand"></p>
+        <div class="body" id="reader-body"></div>
+      </div>
+    </dialog>
+
+    <script>
+      const PATHWAY = [
+        {
+          num: "01",
+          short: "Cochlea & Auditory Cortex",
+          kicker: "01  //  Cochlea & Auditory Cortex",
+          title: "From a pressure wave to a pitch map",
+          thesis: "Mechanical sound waves and pitch frequencies are converted into electrical neural signals.",
+          body: "The cochlea is a fluid-filled spiral. A pressure wave moves the basilar membrane at a place that depends on frequency — high pitches near the base, low pitches toward the apex. Hair cells transduce that motion into spikes on the auditory nerve. Auditory cortex, on the superior temporal plane, then builds a cortical representation of pitch, timbre, and onset. Nothing is a song yet. It is a code of place and time."
+        },
+        {
+          num: "02",
+          short: "Brainstem & Autonomic System",
+          kicker: "02  //  Brainstem & Autonomic System",
+          title: "Tempo, before it becomes a feeling",
+          thesis: "Rhythmic entrainment: tempo can lean on heart rate, respiration, and vagus-nerve activity.",
+          body: "Before sound is a conscious pattern, the cochlear nuclei, superior olive, and inferior colliculus are already measuring its intervals. A steady beat gives those hubs a prediction. Within a physiological window, heart rate and breathing can drift toward that period. Faster pulse trains tend to ride with sympathetic arousal. Slower ones, near a resting pace, are more often tied to parasympathetic tone — the vagus nerve tracking a longer breath. Entrainment is a bias, not a switch."
+        },
+        {
+          num: "03",
+          short: "Limbic System & Amygdala",
+          kicker: "03  //  Limbic System & Amygdala",
+          title: "Why tension feels like a body event",
+          thesis: "Consonance, dissonance, and dynamics are linked to dopamine release and emotional regulation.",
+          body: "The auditory system is constantly guessing the next event. Consonance, dissonance, a swell, or a sudden quiet are prediction outcomes as much as they are acoustic facts. Those outcomes reach limbic circuits, including the amygdala and the ventral striatum. Dopamine tracks anticipation and resolution more reliably than a simple label like happy or sad. Dynamics move arousal up or down, which is why musical tension is felt in the body as well as named in the mind."
+        },
+        {
+          num: "04",
+          short: "Hippocampus & Prefrontal Cortex",
+          kicker: "04  //  Hippocampus & Prefrontal Cortex",
+          title: "Memory that stays, attention that has a schedule",
+          thesis: "Musical memory networks are remarkably resilient, and structured sound can support executive focus.",
+          body: "The hippocampus binds a melody to context: a room, a person, a year. That is episodic memory. Sequences practiced over time can also be stored procedurally, in loops that include the basal ganglia and motor cortex. The split helps explain why recognition of a tune can outlast the story around it. Structured sound gives the prefrontal cortex a scaffold too — a predictable stream for sequencing, working memory, and the choice to wait. The claim stops there. It is support for focus, not a rewrite of the rest of cognition."
+        }
+      ];
+
+      const FILTERS = ["All Topics", "Memory & Cognition", "Autonomic Physiology", "Neuroplasticity"];
+      const state = { active: 0, filter: "All Topics", items: [] };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      function formatDate(iso) {
+        const raw = String(iso || "");
+        const date = new Date(raw.length <= 10 ? raw + "T00:00:00" : raw);
+        if (Number.isNaN(date.getTime())) return raw;
+        return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(date);
+      }
+
+      function paragraphsOf(data) {
+        const raw = data && data.paragraphs;
+        if (!Array.isArray(raw)) return [];
+        return raw.map((item) => {
+          if (typeof item === "string") return item.trim();
+          if (item && typeof item === "object" && "paragraph" in item) return String(item.paragraph || "").trim();
+          return "";
+        }).filter(Boolean);
+      }
+
+      function barClass(category) {
+        if (category === "Autonomic Physiology") return "bar auto";
+        if (category === "Neuroplasticity") return "bar plastic";
+        return "bar memory";
+      }
+
+      function renderPathway() {
+        const list = document.getElementById("nodes");
+        list.replaceChildren();
+        PATHWAY.forEach((step, index) => {
+          const item = el("li");
+          const button = el("button", "node");
+          button.type = "button";
+          button.setAttribute("aria-pressed", index === state.active ? "true" : "false");
+          button.append(el("span", "node-mark", step.num), el("span", "node-name", step.short));
+          button.addEventListener("click", () => {
+            state.active = index;
+            renderPathway();
+          });
+          item.append(button);
+          list.append(item);
+        });
+        const step = PATHWAY[state.active];
+        const plate = document.getElementById("plate");
+        plate.replaceChildren(
+          el("p", "kicker", step.kicker),
+          el("h3", null, step.title),
+          el("p", "thesis", step.thesis),
+          el("p", null, step.body)
+        );
+      }
+
+      function renderPills() {
+        const row = document.getElementById("pills");
+        row.replaceChildren();
+        FILTERS.forEach((name) => {
+          const button = el("button", "pill", name);
+          button.type = "button";
+          button.setAttribute("aria-pressed", name === state.filter ? "true" : "false");
+          button.addEventListener("click", () => {
+            state.filter = name;
+            renderPills();
+            renderCards();
+          });
+          row.append(button);
+        });
+      }
+
+      function renderCards() {
+        const grid = document.getElementById("grid");
+        const items = state.items.filter((item) => state.filter === "All Topics" || item.category === state.filter);
+        grid.replaceChildren();
+        if (items.length === 0) {
+          grid.append(el("p", "status", "No essays in this category yet."));
+          return;
+        }
+        items.forEach((item) => {
+          const card = el("button", "card");
+          card.type = "button";
+          const body = el("span", "card-body");
+          const top = el("span", "card-top");
+          top.append(el("span", "badge-sage", item.category), el("span", "read", item.readTime));
+          const foot = el("span", "card-foot");
+          foot.append(el("span", null, formatDate(item.date)), el("strong", null, "Read essay"));
+          body.append(top, el("h3", null, item.title), el("p", "summary", item.summary), foot);
+          card.append(el("span", barClass(item.category)), body);
+          card.addEventListener("click", () => openArticle(item.slug));
+          const wrap = el("article");
+          wrap.append(card);
+          grid.append(wrap);
+        });
+      }
+
+      async function loadArticles() {
+        const status = document.getElementById("lab-status");
+        try {
+          const res = await fetch("articles/manifest.json");
+          if (!res.ok) throw new Error("manifest");
+          const data = await res.json();
+          state.items = Array.isArray(data.items) ? data.items.slice() : [];
+          state.items.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+          renderCards();
+        } catch {
+          document.getElementById("grid").replaceChildren();
+          status.hidden = false;
+          status.textContent = "The Science Lab could not load essays. Refresh the page to try again.";
+        }
+      }
+
+      const reader = document.getElementById("reader");
+
+      async function openArticle(slug) {
+        const title = document.getElementById("reader-title");
+        const cat = document.getElementById("reader-cat");
+        const meta = document.getElementById("reader-meta");
+        const stand = document.getElementById("reader-stand");
+        const body = document.getElementById("reader-body");
+        cat.textContent = "";
+        meta.textContent = "";
+        stand.textContent = "";
+        body.replaceChildren();
+        title.textContent = "Opening the essay…";
+        if (!reader.open) reader.showModal();
+        try {
+          const res = await fetch("articles/" + slug + ".json");
+          if (!res.ok) throw new Error("article");
+          const data = await res.json();
+          const paragraphs = paragraphsOf(data);
+          if (!data.title || paragraphs.length === 0) throw new Error("shape");
+          cat.textContent = data.category || "";
+          title.textContent = data.title;
+          meta.textContent = formatDate(data.date) + " · " + (data.readTime || "");
+          stand.textContent = data.summary || "";
+          paragraphs.forEach((text, index) => {
+            body.append(el("p", index === 0 ? "drop" : null, text));
+          });
+        } catch {
+          title.textContent = "This essay did not open";
+          stand.textContent = "The file could not be read. Return to The Science Lab and try another card.";
+        }
+        reader.scrollTop = 0;
+      }
+
+      document.getElementById("reader-close").addEventListener("click", () => reader.close());
+      reader.addEventListener("click", (event) => {
+        if (event.target === reader) reader.close();
+      });
+
+      const menuBtn = document.querySelector(".menu-btn");
+      const nav = document.getElementById("primary-nav");
+      menuBtn.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      renderPathway();
+      renderPills();
+      loadArticles();
+    </script>
+  </body>
+</html>

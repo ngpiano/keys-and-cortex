@@ -1,0 +1,7 @@
+# Publish this folder as the site root.
+# Each Decap publish triggers a rebuild, which refreshes articles/manifest.json
+# from the essay files so new articles appear without a hand-edited index.
+
+[build]
+  publish = "."
+  command = "node build-manifest.mjs"
