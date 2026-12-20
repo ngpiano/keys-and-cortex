@@ -9,8 +9,9 @@
   <body>
     <script>
       const s = document.createElement('script');
-      s.src = 'https://unpkg.com' + 'decap-cms@^3.0.0/dist/decap-cms.js';
+      s.src = ['https:/', 'unpkg.com', 'decap-cms@^3.0.0', 'dist', 'decap-cms.js'].join('/');
       document.body.appendChild(s);
     </script>
   </body>
 </html>
+
