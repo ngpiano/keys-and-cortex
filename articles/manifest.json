@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "slug": "musicians-brain",
+      "title": "What Practice Changes in a Living Brain",
+      "category": "Neuroplasticity",
+      "date": "2026-06-21",
+      "readTime": "8 min",
+      "summary": "Trained musicians often differ in auditory, motor, and callosal pathways. The careful reading is not a special brain, but use-dependent plasticity — and the limits of what practice transfers."
+    },
+    {
+      "slug": "rhythmic-entrainment",
+      "title": "How Tempo Talks to the Heart and the Vagus Nerve",
+      "category": "Autonomic Physiology",
+      "date": "2026-04-03",
+      "readTime": "6 min",
+      "summary": "A steady beat reaches the brainstem before it becomes a conscious song. Within a limited range, that timing can nudge heart rate, breathing, and vagal tone — entrainment, not a remote control."
+    },
+    {
+      "slug": "musical-memory",
+      "title": "Why a Melody Can Outlast the Memory of the Day",
+      "category": "Memory & Cognition",
+      "date": "2026-02-18",
+      "readTime": "7 min",
+      "summary": "Familiar music is not stored in one place. It is split across episodic, auditory, and procedural networks, which is why a tune can remain available when the story around it starts to fade."
+    }
+  ]
+}
