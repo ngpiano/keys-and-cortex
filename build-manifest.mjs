@@ -31,7 +31,10 @@ function estimateReadTime(data) {
 }
 for (const name of names) {
   const data = JSON.parse(await readFile(join(dir, name), "utf8"));
-  if (!data || typeof data !== "object" || !Array.isArray(data.paragraphs)) continue;
+  const hasContent =
+    (typeof data.body === "string" && data.body.trim().length > 0) ||
+    (Array.isArray(data.paragraphs) && data.paragraphs.length > 0);
+  if (!data || typeof data !== "object" || !hasContent) continue;
   const slug = name.replace(/\.json$/, "");
   if (!data.title || slug === "manifest") continue;
   items.push({
