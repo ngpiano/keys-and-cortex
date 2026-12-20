@@ -14,9 +14,6 @@ collections:
     extension: "json"
     format: "json"
     slug: "{{slug}}"
-    filter:
-      field: "slug"
-      value: ""
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Slug (URL-friendly name, e.g. sleep-and-rhythm)", name: "slug", widget: "string" }
@@ -31,4 +28,3 @@ collections:
       - { label: "Read Time (e.g. 4 min read)", name: "readTime", widget: "string" }
       - { label: "Short Summary", name: "summary", widget: "text" }
       - { label: "Article Body", name: "body", widget: "markdown" }
-
