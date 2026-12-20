@@ -18,6 +18,7 @@ function estimateReadTime(data) {
   const allText = [
     data.title || "",
     data.summary || "",
+    data.body || "",
     toText(data.paragraphs, "paragraph"),
     toText(data.takeaways, "takeaway"),
   ]
