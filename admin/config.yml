@@ -1,68 +1,34 @@
-# Keys & Cortex — Decap CMS
-# Replace YOUR_GITHUB_USERNAME before the first login.
-# manifest.json lives in articles/ as the public index. It is not an essay.
-# Do not edit it in the CMS. On Netlify, build-manifest.mjs rewrites it
-# from every article file at publish time.
-
 backend:
   name: github
   repo: ngpiano/keys-and-cortex
   branch: main
 
-locale: en
-publish_mode: simple
+media_folder: "images"
+public_folder: "/images"
 
 collections:
-  - name: articles
-    label: Articles
-    label_singular: Article
-    folder: articles
+  - name: "articles"
+    label: "Articles"
+    folder: "articles"
     create: true
-    delete: true
-    extension: json
-    format: json
-    slug: "{{fields.slug}}"
-    identifier_field: title
-    summary: "{{title}} — {{category}}"
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    filter:
+      field: "slug"
+      value: ""
     fields:
-      - label: Title
-        name: title
-        widget: string
-      - label: Slug
-        name: slug
-        widget: string
-        hint: Lowercase words with hyphens, for example musical-memory. Never use the slug manifest.
-        pattern:
-          - "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-          - Use lowercase letters, numbers, and hyphens only
-      - label: Category
-        name: category
-        widget: select
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Slug (URL-friendly name, e.g. sleep-and-rhythm)", name: "slug", widget: "string" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
         options:
-          - Memory & Cognition
-          - Autonomic Physiology
-          - Neuroplasticity
-      - label: Date
-        name: date
-        widget: datetime
-        date_format: YYYY-MM-DD
-        time_format: false
-        picker_utc: false
-      - label: Reading time
-        name: readTime
-        widget: string
-        default: "6 min"
-      - label: Summary
-        name: summary
-        widget: text
-        hint: One or two sentences for the essay card.
-      - label: Paragraphs
-        name: paragraphs
-        widget: list
-        summary: "Paragraph {{index}}"
-        min: 3
-        max: 3
-        field:
-          label: Paragraph
-          name: paragraph
-          widget: text
+          - "Memory & Cognition"
+          - "Autonomic Physiology"
+          - "Neuroplasticity"
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Read Time (e.g. 4 min read)", name: "readTime", widget: "string" }
+      - { label: "Short Summary", name: "summary", widget: "text" }
+      - { label: "Article Body", name: "body", widget: "markdown" }
+
