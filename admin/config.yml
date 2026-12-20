@@ -3,8 +3,10 @@ backend:
   repo: ngpiano/keys-and-cortex
   branch: main
 
-media_folder: "images"
-public_folder: "/images"
+publish_mode: editorial_workflow
+
+media_folder: "media"
+public_folder: "/media"
 
 collections:
   - name: "articles"
@@ -31,3 +33,49 @@ collections:
         name: "paragraphs"
         widget: "list"
         field: { label: "Paragraph", name: "paragraph", widget: "text" }
+      - label: "Key Takeaways (Optional)"
+        name: "takeaways"
+        widget: "list"
+        required: false
+        field: { label: "Takeaway", name: "takeaway", widget: "string" }
+      - label: "Sources & Further Reading (Optional)"
+        name: "sources"
+        widget: "list"
+        required: false
+        field: { label: "Citation or Link", name: "source", widget: "string" }
+
+  - name: "audio_vault"
+    label: "Audio Vault (Organizer)"
+    folder: "audio-vault"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Piece Title", name: "title", widget: "string" }
+      - { label: "Composer", name: "composer", widget: "string" }
+      - { label: "Tempo (BPM)", name: "bpm", widget: "number", required: false }
+      - label: "Target Brain State"
+        name: "brainState"
+        widget: "select"
+        options:
+          - "Calm & Grounded"
+          - "Alert & Energized"
+          - "Playful & Curious"
+          - "Deep Focus & Memory"
+      - { label: "Audio File (MP3 / M4A)", name: "audioFile", widget: "file", required: false }
+      - { label: "Brain Note (What to listen for)", name: "brainNote", widget: "text" }
+
+  - name: "song_menu"
+    label: "Song Menu (Organizer)"
+    folder: "song-menu"
+    create: true
+    extension: "json"
+    format: "json"
+    slug: "{{slug}}"
+    fields:
+      - { label: "Menu Nickname (e.g. Mischief in the Woods)", name: "nickname", widget: "string" }
+      - { label: "Actual Piece & Composer", name: "piece", widget: "string" }
+      - { label: "The Vibe (1-sentence mood)", name: "vibe", widget: "string" }
+      - { label: "The Story / Listening Prompt", name: "story", widget: "text" }
+      - { label: "Work-in-Progress Sneak Peek?", name: "wip", widget: "boolean", default: false }
